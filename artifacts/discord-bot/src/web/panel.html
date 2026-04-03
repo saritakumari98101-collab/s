@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta name="referrer" content="no-referrer">
 <title>SEB Security Panel</title>
 <style>
 :root{--accent:#7289da;--accent2:#677bc4;--bg:#1e2124;--sidebar:#2f3136;--card:#36393f;--border:#202225;--text:#dcddde;--muted:#72767d;--green:#43b581;--red:#f04747;--yellow:#faa61a;--white:#fff}
@@ -11,37 +13,37 @@
 [data-theme="green"]{--accent:#43b581;--accent2:#2d7a5a}
 [data-theme="light"]{--bg:#f2f3f5;--sidebar:#e3e5e8;--card:#fff;--border:#d4d7dc;--text:#2e3338;--muted:#72767d}
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:var(--bg);color:var(--text);font-family:'Segoe UI',sans-serif;min-height:100vh;display:flex;flex-direction:column}
-.topbar{background:var(--sidebar);border-bottom:1px solid var(--border);padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
-.topbar-left{display:flex;align-items:center;gap:12px}
-.topbar-logo{font-size:20px}
-.topbar-title{font-weight:700;font-size:16px;color:var(--white)}
-.topbar-subtitle{font-size:12px;color:var(--muted);margin-left:8px}
-.topbar-right{display:flex;align-items:center;gap:16px}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+.topbar{background:var(--sidebar);border-bottom:1px solid var(--border);padding:0 20px;height:56px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;position:sticky;top:0;z-index:100}
+.topbar-left{display:flex;align-items:center;gap:12px;min-width:0}
+.topbar-logo{font-size:20px;flex-shrink:0}
+.topbar-title{font-weight:700;font-size:16px;color:var(--white);white-space:nowrap}
+.topbar-subtitle{font-size:12px;color:var(--muted);margin-left:8px;white-space:nowrap}
+.topbar-right{display:flex;align-items:center;gap:12px;flex-shrink:0}
 .bot-status{display:inline-flex;align-items:center;gap:6px}
-.dot{width:8px;height:8px;border-radius:50%}
+.dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
 .dot.online{background:var(--green)}
 .dot.offline{background:var(--red)}
 .user-menu{display:flex;align-items:center;gap:8px;cursor:pointer;padding:6px 10px;border-radius:6px;transition:background .15s}
 .user-menu:hover{background:rgba(255,255,255,.07)}
-.user-avatar{width:28px;height:28px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--white)}
-.user-name{font-size:14px;font-weight:600}
-.logout-btn{background:none;border:1px solid var(--red);color:var(--red);padding:5px 12px;border-radius:4px;cursor:pointer;font-size:13px;transition:all .15s}
+.user-avatar{width:28px;height:28px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--white);flex-shrink:0}
+.user-name{font-size:14px;font-weight:600;white-space:nowrap}
+.logout-btn{background:none;border:1px solid var(--red);color:var(--red);padding:5px 12px;border-radius:4px;cursor:pointer;font-size:13px;transition:all .15s;white-space:nowrap}
 .logout-btn:hover{background:var(--red);color:var(--white)}
-.layout{display:flex;flex:1;overflow:hidden}
-.sidebar{background:var(--sidebar);width:200px;flex-shrink:0;padding:16px 0;overflow-y:auto;border-right:1px solid var(--border)}
-.nav-label{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;padding:8px 20px 4px}
-.nav-item{display:flex;align-items:center;gap:8px;padding:8px 18px;cursor:pointer;font-size:14px;color:var(--muted);transition:all .15s;margin-bottom:1px;user-select:none}
+.layout{display:flex;flex:1;overflow:hidden;min-height:0}
+.sidebar{background:var(--sidebar);width:200px;flex-shrink:0;padding:16px 0;overflow-y:auto;border-right:1px solid var(--border);transition:width .2s}
+.nav-label{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;padding:8px 20px 4px;white-space:nowrap;overflow:hidden}
+.nav-item{display:flex;align-items:center;gap:8px;padding:8px 18px;cursor:pointer;font-size:14px;color:var(--muted);transition:all .15s;margin-bottom:1px;user-select:none;white-space:nowrap;overflow:hidden}
 .nav-item:hover{background:rgba(255,255,255,.07);color:var(--text)}
 .nav-item.active{background:rgba(114,137,218,.15);color:var(--accent)}
-.nav-icon{font-size:16px;width:20px;text-align:center}
-.content{flex:1;padding:28px;overflow-y:auto}
+.nav-icon{font-size:16px;width:20px;text-align:center;flex-shrink:0}
+.content{flex:1;padding:28px;overflow-y:auto;min-width:0}
 .page{display:none}
 .page.active{display:block}
 h2{font-size:20px;font-weight:700;margin-bottom:20px;display:flex;align-items:center;gap:8px}
 h3{font-size:15px;font-weight:700;margin-bottom:14px}
 .card{background:var(--card);border-radius:8px;padding:20px;margin-bottom:16px;border:1px solid var(--border)}
-.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:20px}
 .stat{background:var(--card);border-radius:8px;padding:16px 20px;border:1px solid var(--border)}
 .stat-label{font-size:12px;color:var(--muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px}
 .stat-val{font-size:24px;font-weight:700;color:var(--white)}
@@ -70,6 +72,10 @@ select option{background:#40444b}
 .btn-danger:hover{background:#c23535}
 .btn-warn{background:var(--yellow);color:#000}
 .btn-warn:hover{background:#d48c10}
+.btn-success{background:var(--green);color:var(--white)}
+.btn-success:hover{background:#2d7a5a}
+.btn-ghost{background:var(--card);border:1px solid var(--border);color:var(--text)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
 .btn-sm{padding:5px 10px;font-size:12px}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 .color-swatches{display:flex;gap:10px;flex-wrap:wrap}
@@ -90,6 +96,7 @@ select option{background:#40444b}
 .alert-success{background:rgba(67,181,129,.15);color:var(--green);border:1px solid rgba(67,181,129,.3)}
 .alert-error{background:rgba(240,71,71,.15);color:var(--red);border:1px solid rgba(240,71,71,.3)}
 .alert-info{background:rgba(114,137,218,.15);color:var(--accent);border:1px solid rgba(114,137,218,.3)}
+.alert-warn{background:rgba(250,166,26,.15);color:var(--yellow);border:1px solid rgba(250,166,26,.3)}
 .log-item{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:13px}
 .log-item:last-child{border-bottom:none}
 .log-title{font-weight:600;margin-bottom:2px}
@@ -101,20 +108,45 @@ select option{background:#40444b}
 .action-tab{padding:8px 16px;border-radius:6px;border:1px solid var(--border);background:var(--card);color:var(--muted);cursor:pointer;font-size:13px;font-weight:600;transition:all .15s}
 .action-tab.active{border-color:var(--accent);color:var(--accent);background:rgba(114,137,218,.1)}
 .action-tab.disabled{opacity:.3;cursor:not-allowed;pointer-events:none}
-.account-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.account-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.04);gap:12px}
 .account-row:last-child{border-bottom:none}
-.account-info{font-size:14px}
+.account-info{font-size:14px;min-width:0}
 .account-name{font-weight:700;color:var(--text)}
 .account-meta{font-size:12px;color:var(--muted);margin-top:2px}
 .account-pass{font-family:monospace;background:var(--border);padding:2px 6px;border-radius:3px;font-size:12px;color:var(--text)}
 .howbot-section{display:flex;flex-direction:column;gap:12px}
 .howbot-item{background:var(--bg);border:1px solid var(--border);border-radius:6px;overflow:hidden}
 .howbot-title{background:rgba(114,137,218,.12);color:var(--accent);font-size:13px;font-weight:700;padding:10px 14px;border-bottom:1px solid var(--border)}
-.howbot-body{font-size:13px;color:var(--muted);padding:12px 14px;line-height:1.7}
+.howbot-body{font-size:13px;color:var(--muted);padding:12px 14px;line-height:1.75}
 .howbot-body strong{color:var(--text)}
 .howbot-body code{background:var(--border);padding:1px 5px;border-radius:3px;font-size:12px;color:var(--accent)}
 .howbot-body em{color:var(--yellow)}
-@media(max-width:640px){.sidebar{width:56px}.nav-item span:not(.nav-icon){display:none}.content{padding:16px}}
+.howbot-body table{margin-top:8px;font-size:12px}
+.howbot-body th{padding:4px 8px}
+.howbot-body td{padding:4px 8px}
+.mandatory-banner{background:rgba(114,137,218,.12);border:1px solid rgba(114,137,218,.4);border-radius:8px;padding:16px 20px;margin-bottom:20px;display:flex;align-items:flex-start;gap:12px}
+.mandatory-banner-icon{font-size:22px;flex-shrink:0}
+.mandatory-banner-text{font-size:14px;line-height:1.6}
+.mandatory-banner-text strong{color:var(--white)}
+.proceed-btn-wrap{display:none;margin-top:12px}
+@media(max-width:768px){
+  .sidebar{width:56px}
+  .sidebar .nav-item span:not(.nav-icon){display:none}
+  .sidebar .nav-label{padding:8px 14px 4px;font-size:0}
+  .topbar-subtitle{display:none}
+  .content{padding:16px}
+  .stat-grid{grid-template-columns:repeat(2,1fr)}
+  table{font-size:12px}
+  td,th{padding:8px 8px}
+}
+@media(max-width:480px){
+  .topbar{padding:0 12px}
+  .user-name{display:none}
+  .logout-btn{padding:5px 8px;font-size:12px}
+  .content{padding:12px}
+  .stat-grid{grid-template-columns:repeat(2,1fr)}
+  .cmd-grid{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -122,122 +154,128 @@ select option{background:#40444b}
   <div class="topbar-left">
     <div class="topbar-logo">🛡️</div>
     <div class="topbar-title">SEB Security</div>
-    <div class="topbar-subtitle">Control Panel</div>
+    <div class="topbar-subtitle" data-i18n="topbar_subtitle">Control Panel</div>
   </div>
   <div class="topbar-right">
-    <div class="bot-status"><div class="dot offline" id="botDot"></div><span id="botStatusText" style="font-size:13px;color:var(--muted)">Checking...</span></div>
+    <div class="bot-status"><div class="dot offline" id="botDot"></div><span id="botStatusText" style="font-size:13px;color:var(--muted)" data-i18n="status_checking">Checking...</span></div>
     <div class="user-menu">
       <div class="user-avatar" id="userAvatar">?</div>
       <div class="user-name" id="userName">Loading...</div>
     </div>
-    <button class="logout-btn" onclick="logout()">Logout</button>
+    <button class="logout-btn" onclick="logout()" data-i18n="topbar_logout">Logout</button>
   </div>
 </div>
 
 <div class="layout">
-  <nav class="sidebar">
-    <div class="nav-label">Main</div>
-    <div class="nav-item active" onclick="showPage('overview')" id="nav-overview"><span class="nav-icon">📊</span><span>Overview</span></div>
-    <div class="nav-item" onclick="showPage('commands')" id="nav-commands"><span class="nav-icon">⚡</span><span>Commands</span></div>
-    <div class="nav-item" onclick="showPage('moderation')" id="nav-moderation" style="display:none"><span class="nav-icon">🔨</span><span>Moderation</span></div>
-    <div class="nav-item" onclick="showPage('logs')" id="nav-logs" style="display:none"><span class="nav-icon">📋</span><span>Logs</span></div>
-    <div class="nav-item" onclick="showPage('appeals')" id="nav-appeals" style="display:none"><span class="nav-icon">📩</span><span>Appeals</span></div>
-    <div class="nav-label">Account</div>
-    <div class="nav-item" onclick="showPage('settings')" id="nav-settings"><span class="nav-icon">⚙️</span><span>Settings</span></div>
-    <div class="nav-item" onclick="showPage('shift')" id="nav-shift" style="display:none"><span class="nav-icon">🔄</span><span>Shift User</span></div>
-    <div class="nav-item" onclick="showPage('accounts')" id="nav-accounts" style="display:none"><span class="nav-icon">👥</span><span>Accounts</span></div>
-    <div class="nav-label">Info</div>
-    <div class="nav-item" onclick="showPage('howbot')" id="nav-howbot"><span class="nav-icon">📖</span><span>How Bot Works</span></div>
+  <nav class="sidebar" id="mainSidebar">
+    <div class="nav-label" data-i18n="nav_main">Main</div>
+    <div class="nav-item active" onclick="showPage('overview')" id="nav-overview"><span class="nav-icon">📊</span><span data-i18n="nav_overview">Overview</span></div>
+    <div class="nav-item" onclick="showPage('commands')" id="nav-commands"><span class="nav-icon">⚡</span><span data-i18n="nav_commands">Commands</span></div>
+    <div class="nav-item" onclick="showPage('moderation')" id="nav-moderation" style="display:none"><span class="nav-icon">🔨</span><span data-i18n="nav_moderation">Moderation</span></div>
+    <div class="nav-item" onclick="showPage('logs')" id="nav-logs" style="display:none"><span class="nav-icon">📋</span><span data-i18n="nav_logs">Logs</span></div>
+    <div class="nav-item" onclick="showPage('appeals')" id="nav-appeals" style="display:none"><span class="nav-icon">📩</span><span data-i18n="nav_appeals">Appeals</span></div>
+    <div class="nav-label" data-i18n="nav_account">Account</div>
+    <div class="nav-item" onclick="showPage('settings')" id="nav-settings"><span class="nav-icon">⚙️</span><span data-i18n="nav_settings">Settings</span></div>
+    <div class="nav-item" onclick="showPage('shift')" id="nav-shift" style="display:none"><span class="nav-icon">🔄</span><span data-i18n="nav_shift">Shift User</span></div>
+    <div class="nav-item" onclick="showPage('accounts')" id="nav-accounts" style="display:none"><span class="nav-icon">👥</span><span data-i18n="nav_accounts">Accounts</span></div>
+    <div class="nav-label" data-i18n="nav_info">Info</div>
+    <div class="nav-item" onclick="showPage('howbot')" id="nav-howbot"><span class="nav-icon">📖</span><span data-i18n="nav_howbot">How Bot Works</span></div>
   </nav>
 
   <main class="content">
 
+    <!-- OVERVIEW -->
     <div class="page active" id="page-overview">
-      <h2>📊 Overview</h2>
+      <h2>📊 <span data-i18n="nav_overview">Overview</span></h2>
       <div class="stat-grid">
-        <div class="stat"><div class="stat-label">Appeals</div><div class="stat-val" id="statAppeals">—</div><div class="stat-sub">Total</div></div>
-        <div class="stat"><div class="stat-label">Pending</div><div class="stat-val" id="statPending">—</div><div class="stat-sub">Awaiting review</div></div>
-        <div class="stat"><div class="stat-label">Logs</div><div class="stat-val" id="statLogs">—</div><div class="stat-sub">Recorded</div></div>
-        <div class="stat"><div class="stat-label">Bot</div><div class="stat-val bot-status"><div class="dot online" id="statDot"></div></div><div class="stat-sub" id="statBotText">Online</div></div>
+        <div class="stat"><div class="stat-label" data-i18n="stat_appeals">Appeals</div><div class="stat-val" id="statAppeals">—</div><div class="stat-sub" data-i18n="stat_total">Total</div></div>
+        <div class="stat"><div class="stat-label" data-i18n="stat_pending">Pending</div><div class="stat-val" id="statPending">—</div><div class="stat-sub" data-i18n="stat_awaiting">Awaiting review</div></div>
+        <div class="stat"><div class="stat-label" data-i18n="stat_logs">Logs</div><div class="stat-val" id="statLogs">—</div><div class="stat-sub" data-i18n="stat_recorded">Recorded</div></div>
+        <div class="stat"><div class="stat-label" data-i18n="stat_bot">Bot</div><div class="stat-val"><div class="dot online" id="statDot"></div></div><div class="stat-sub" id="statBotText" data-i18n="status_online">Online</div></div>
       </div>
       <div class="card">
         <div style="font-size:13px;color:var(--muted);line-height:1.8">
-          Welcome to the <strong style="color:var(--text)">SEB Security</strong> control panel.<br>
-          Use the sidebar to navigate. Your access level controls which sections are visible.
+          <span data-i18n="overview_welcome">Welcome to the <strong style="color:var(--text)">SEB Security</strong> control panel.</span><br>
+          <span data-i18n="overview_desc">Use the sidebar to navigate. Your access level controls which sections are visible.</span>
         </div>
       </div>
     </div>
 
+    <!-- COMMANDS -->
     <div class="page" id="page-commands">
-      <h2>⚡ Commands</h2>
+      <h2>⚡ <span data-i18n="nav_commands">Commands</span></h2>
       <div id="commandsGrid" class="cmd-grid"></div>
     </div>
 
+    <!-- MODERATION -->
     <div class="page" id="page-moderation">
-      <h2>🔨 Moderation</h2>
+      <h2>🔨 <span data-i18n="nav_moderation">Moderation</span></h2>
       <div id="modAlert" class="alert alert-hidden"></div>
       <div class="mod-actions">
-        <div class="action-tab active" onclick="setModAction('timeout')" id="modtab-timeout">⏱️ Timeout</div>
-        <div class="action-tab disabled" onclick="setModAction('kick')" id="modtab-kick">👢 Kick</div>
-        <div class="action-tab disabled" onclick="setModAction('ban')" id="modtab-ban">🔨 Ban</div>
-        <div class="action-tab active" onclick="setModAction('warn')" id="modtab-warn">⚠️ Warn</div>
+        <div class="action-tab active" onclick="setModAction('timeout')" id="modtab-timeout" data-i18n="mod_timeout">⏱️ Timeout</div>
+        <div class="action-tab disabled" onclick="setModAction('kick')" id="modtab-kick" data-i18n="mod_kick">👢 Kick</div>
+        <div class="action-tab disabled" onclick="setModAction('ban')" id="modtab-ban" data-i18n="mod_ban">🔨 Ban</div>
+        <div class="action-tab active" onclick="setModAction('warn')" id="modtab-warn" data-i18n="mod_warn">⚠️ Warn</div>
       </div>
       <div class="card">
         <div class="form-group">
-          <label>Discord User ID</label>
-          <input type="text" id="modUserId" placeholder="e.g. 123456789012345678">
+          <label data-i18n="mod_user_id">Discord User ID</label>
+          <input type="text" id="modUserId" data-i18n-placeholder="mod_user_id_ph">
         </div>
         <div class="form-group" id="modDurationGroup" style="display:none">
-          <label>Duration (minutes)</label>
-          <input type="number" id="modDuration" placeholder="e.g. 60" min="1" max="40320">
+          <label data-i18n="mod_duration">Duration (minutes)</label>
+          <input type="number" id="modDuration" data-i18n-placeholder="mod_duration_ph" min="1" max="40320">
         </div>
         <div class="form-group">
-          <label>Reason <span style="color:var(--muted);font-weight:400;text-transform:none">(optional)</span></label>
-          <input type="text" id="modReason" placeholder="Reason for this action">
+          <label><span data-i18n="mod_reason">Reason</span> <span style="color:var(--muted);font-weight:400;text-transform:none" data-i18n="mod_optional">(optional)</span></label>
+          <input type="text" id="modReason" data-i18n-placeholder="mod_reason_ph">
         </div>
-        <button class="btn btn-danger" id="modSubmitBtn" onclick="submitModAction()">Execute Action</button>
+        <button class="btn btn-danger" id="modSubmitBtn" onclick="submitModAction()" data-i18n="mod_execute">Execute Action</button>
       </div>
       <div class="card">
-        <h3>Access Level Guide</h3>
+        <h3 data-i18n="mod_access_title">Access Level Guide</h3>
         <div style="font-size:13px;color:var(--muted);line-height:2">
-          <div>🟡 <strong style="color:var(--text)">Moderator</strong> — Timeout, Warn</div>
-          <div>🟠 <strong style="color:var(--text)">Admin</strong> — Timeout, Warn, Kick, Ban (appeal sent on ban)</div>
-          <div>🔴 <strong style="color:var(--text)">Owner / Whitelist</strong> — All actions</div>
+          <div>🟡 <strong style="color:var(--text)" data-i18n="level_mod">Moderator</strong> — <span data-i18n="level_mod_desc">Timeout, Warn</span></div>
+          <div>🟠 <strong style="color:var(--text)" data-i18n="level_admin">Admin</strong> — <span data-i18n="level_admin_desc">Timeout, Warn, Kick, Ban (appeal sent on ban)</span></div>
+          <div>🔴 <strong style="color:var(--text)" data-i18n="level_owner">Owner / Whitelist</strong> — <span data-i18n="level_owner_desc">All actions</span></div>
         </div>
       </div>
     </div>
 
+    <!-- LOGS -->
     <div class="page" id="page-logs">
-      <h2>📋 Moderation Logs</h2>
+      <h2>📋 <span data-i18n="page_logs">Moderation Logs</span></h2>
       <div class="card">
-        <div id="logsContainer"><div class="empty"><div class="empty-icon">📋</div>No logs yet</div></div>
+        <div id="logsContainer"><div class="empty"><div class="empty-icon">📋</div><span data-i18n="logs_empty">No logs yet</span></div></div>
       </div>
     </div>
 
+    <!-- APPEALS -->
     <div class="page" id="page-appeals">
-      <h2>📩 Ban Appeals</h2>
+      <h2>📩 <span data-i18n="nav_appeals">Ban Appeals</span></h2>
       <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap">
-        <button class="btn btn-primary" onclick="loadAppeals('all')" id="filter-all">All</button>
-        <button class="btn" style="background:var(--card);border:1px solid var(--border)" onclick="loadAppeals('pending')">Pending</button>
-        <button class="btn" style="background:var(--card);border:1px solid var(--border)" onclick="loadAppeals('approved')">Approved</button>
-        <button class="btn" style="background:var(--card);border:1px solid var(--border)" onclick="loadAppeals('denied')">Denied</button>
+        <button class="btn btn-primary" onclick="loadAppeals('all')" id="filter-all" data-i18n="appeals_all">All</button>
+        <button class="btn btn-ghost" onclick="loadAppeals('pending')" data-i18n="appeals_pending">Pending</button>
+        <button class="btn btn-ghost" onclick="loadAppeals('approved')" data-i18n="appeals_approved">Approved</button>
+        <button class="btn btn-ghost" onclick="loadAppeals('denied')" data-i18n="appeals_denied">Denied</button>
       </div>
       <div class="card" style="padding:0;overflow:hidden">
         <table>
-          <thead><tr><th>User</th><th>Type</th><th>Status</th><th>Submitted</th><th>Reviewed By</th></tr></thead>
-          <tbody id="appealsBody"><tr><td colspan="5" style="text-align:center;color:var(--muted);padding:24px">Loading...</td></tr></tbody>
+          <thead><tr><th data-i18n="appeals_col_user">User</th><th data-i18n="appeals_col_type">Type</th><th data-i18n="appeals_col_status">Status</th><th data-i18n="appeals_col_submitted">Submitted</th><th data-i18n="appeals_col_reviewed">Reviewed By</th></tr></thead>
+          <tbody id="appealsBody"><tr><td colspan="5" style="text-align:center;color:var(--muted);padding:24px" data-i18n="loading">Loading...</td></tr></tbody>
         </table>
       </div>
     </div>
 
+    <!-- SETTINGS -->
     <div class="page" id="page-settings">
-      <h2>⚙️ Settings</h2>
+      <h2>⚙️ <span data-i18n="nav_settings">Settings</span></h2>
       <div id="settingsAlert" class="alert alert-hidden"></div>
 
       <div class="card">
-        <h3>Panel Theme</h3>
+        <h3 data-i18n="settings_theme">Panel Theme</h3>
         <div class="form-group">
-          <label>Color</label>
+          <label data-i18n="settings_color">Color</label>
           <div class="color-swatches">
             <div class="swatch default active" onclick="setSwatch('default',this)" title="Default"></div>
             <div class="swatch red" onclick="setSwatch('red',this)" title="Red"></div>
@@ -249,96 +287,105 @@ select option{background:#40444b}
       </div>
 
       <div class="card">
-        <h3>Language</h3>
+        <h3 data-i18n="settings_language">Language</h3>
         <div class="form-group">
-          <label>Display Language</label>
+          <label data-i18n="settings_display_language">Display Language</label>
           <select id="languageSelect" onchange="saveLanguage()">
             <option value="en">🇬🇧 English</option>
-            <option value="es">🇪🇸 Spanish</option>
-            <option value="fr">🇫🇷 French</option>
-            <option value="de">🇩🇪 German</option>
-            <option value="pt">🇧🇷 Portuguese</option>
-            <option value="it">🇮🇹 Italian</option>
-            <option value="nl">🇳🇱 Dutch</option>
-            <option value="pl">🇵🇱 Polish</option>
-            <option value="ru">🇷🇺 Russian</option>
-            <option value="tr">🇹🇷 Turkish</option>
-            <option value="ar">🇸🇦 Arabic</option>
-            <option value="zh">🇨🇳 Chinese</option>
-            <option value="ja">🇯🇵 Japanese</option>
-            <option value="ko">🇰🇷 Korean</option>
-            <option value="hi">🇮🇳 Hindi</option>
-            <option value="sv">🇸🇪 Swedish</option>
-            <option value="no">🇳🇴 Norwegian</option>
-            <option value="da">🇩🇰 Danish</option>
-            <option value="fi">🇫🇮 Finnish</option>
-            <option value="ro">🇷🇴 Romanian</option>
+            <option value="es">🇪🇸 Español</option>
+            <option value="fr">🇫🇷 Français</option>
+            <option value="de">🇩🇪 Deutsch</option>
+            <option value="pt">🇧🇷 Português</option>
+            <option value="it">🇮🇹 Italiano</option>
+            <option value="nl">🇳🇱 Nederlands</option>
+            <option value="pl">🇵🇱 Polski</option>
+            <option value="ru">🇷🇺 Русский</option>
+            <option value="tr">🇹🇷 Türkçe</option>
+            <option value="ar">🇸🇦 العربية</option>
+            <option value="zh">🇨🇳 中文</option>
+            <option value="ja">🇯🇵 日本語</option>
+            <option value="ko">🇰🇷 한국어</option>
+            <option value="hi">🇮🇳 हिन्दी</option>
+            <option value="sv">🇸🇪 Svenska</option>
+            <option value="no">🇳🇴 Norsk</option>
+            <option value="da">🇩🇰 Dansk</option>
+            <option value="fi">🇫🇮 Suomi</option>
+            <option value="ro">🇷🇴 Română</option>
           </select>
         </div>
       </div>
 
       <div class="card">
-        <h3>Change Password</h3>
-        <p style="font-size:13px;color:var(--muted);margin-bottom:14px">After submitting, the bot will DM you on Discord to confirm the change.</p>
+        <h3 data-i18n="settings_change_password">Change Password</h3>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:14px" data-i18n="settings_pw_desc">After submitting, the bot will DM you on Discord to confirm the change.</p>
         <div id="pwAlert" class="alert alert-hidden"></div>
         <div class="form-group">
-          <label>New Password</label>
-          <input type="password" id="newPassword" placeholder="Minimum 6 characters">
+          <label data-i18n="settings_new_password">New Password</label>
+          <input type="password" id="newPassword" data-i18n-placeholder="settings_pw_placeholder">
         </div>
         <div class="form-group">
-          <label>Confirm New Password</label>
-          <input type="password" id="confirmPassword" placeholder="Repeat new password">
+          <label data-i18n="settings_confirm_password">Confirm New Password</label>
+          <input type="password" id="confirmPassword" data-i18n-placeholder="settings_confirm_placeholder">
         </div>
-        <button class="btn btn-primary" onclick="requestPasswordChange()">Request Change via DM</button>
+        <button class="btn btn-primary" onclick="requestPasswordChange()" data-i18n="settings_request_change">Request Change via DM</button>
       </div>
 
       <div class="card">
-        <h3>Account Info</h3>
+        <h3 data-i18n="settings_account_info">Account Info</h3>
         <div style="font-size:14px;line-height:2.2">
-          <div><span style="color:var(--muted)">Username:</span> <strong id="settingsUsername"></strong></div>
-          <div><span style="color:var(--muted)">Access Level:</span> <strong id="settingsLevel"></strong></div>
-          <div><span style="color:var(--muted)">Discord ID:</span> <code id="settingsDiscord" style="background:var(--border);padding:2px 6px;border-radius:4px;font-size:12px"></code></div>
+          <div><span style="color:var(--muted)" data-i18n="settings_username_label">Username:</span> <strong id="settingsUsername"></strong></div>
+          <div><span style="color:var(--muted)" data-i18n="settings_access_label">Access Level:</span> <strong id="settingsLevel"></strong></div>
+          <div><span style="color:var(--muted)" data-i18n="settings_discord_label">Discord ID:</span> <code id="settingsDiscord" style="background:var(--border);padding:2px 6px;border-radius:4px;font-size:12px"></code></div>
         </div>
       </div>
     </div>
 
+    <!-- SHIFT -->
     <div class="page" id="page-shift">
-      <h2>🔄 Shift User</h2>
+      <h2>🔄 <span data-i18n="nav_shift">Shift User</span></h2>
       <div class="card">
-        <p style="font-size:14px;color:var(--muted);margin-bottom:20px;line-height:1.6">
-          Shift your web panel account to a different Discord user.<br>
-          • If they already have an account, this account gets reassigned to them.<br>
-          • If they don't, they'll receive a DM to confirm and get a new account created automatically.<br>
-          <strong style="color:var(--yellow)">⚠️ The target user is always DM'd before any transfer. Server owners will be notified.</strong>
+        <p style="font-size:14px;color:var(--muted);margin-bottom:20px;line-height:1.6" data-i18n="shift_desc">
+          Shift your web panel account to a different Discord user.
         </p>
         <div id="shiftAlert" class="alert alert-hidden"></div>
         <div class="form-group">
-          <label>Target Discord User ID</label>
-          <input type="text" id="shiftDiscordId" placeholder="e.g. 123456789012345678">
+          <label data-i18n="shift_target">Target Discord User ID</label>
+          <input type="text" id="shiftDiscordId" data-i18n-placeholder="shift_target_ph">
         </div>
-        <button class="btn btn-danger" onclick="doShift()">Shift Account</button>
+        <button class="btn btn-danger" onclick="doShift()" data-i18n="shift_btn">Shift Account</button>
       </div>
     </div>
 
+    <!-- ACCOUNTS -->
     <div class="page" id="page-accounts">
-      <h2>👥 Accounts</h2>
+      <h2>👥 <span data-i18n="nav_accounts">Accounts</span></h2>
       <div id="accountsAlert" class="alert alert-hidden"></div>
       <div class="card">
-        <div id="accountsList"><div class="empty"><div class="empty-icon">👥</div>Loading accounts...</div></div>
+        <div id="accountsList"><div class="empty"><div class="empty-icon">👥</div><span data-i18n="accounts_loading">Loading accounts...</span></div></div>
       </div>
     </div>
 
+    <!-- HOW BOT WORKS -->
     <div class="page" id="page-howbot">
-      <h2>📖 How the Bot Works</h2>
-      <p style="font-size:13px;color:var(--muted);margin-bottom:20px;line-height:1.6">A complete reference for everything the bot does — automatic protections running in the background, manual commands, the appeal system, and the web panel.</p>
+      <h2>📖 <span data-i18n="nav_howbot">How the Bot Works</span></h2>
+
+      <div id="mandatoryBanner" class="mandatory-banner" style="display:none">
+        <div class="mandatory-banner-icon">📋</div>
+        <div class="mandatory-banner-text">
+          <strong data-i18n="mandatory_title">Before you continue — please read everything below.</strong><br>
+          <span data-i18n="mandatory_desc">As a staff member, you are required to read and understand how the bot operates. Tick the checkbox at the bottom when done.</span>
+        </div>
+      </div>
+
+      <p style="font-size:13px;color:var(--muted);margin-bottom:20px;line-height:1.6" data-i18n="howbot_intro">A complete reference for everything the bot does — automatic protections, manual commands, the appeal system, and the web panel.</p>
 
       <div class="card">
-        <h3>🤖 Automatic Protections (Always Running)</h3>
-        <p style="font-size:12px;color:var(--muted);margin-bottom:14px">These run 24/7 with no staff involvement. The bot watches every message and server event.</p>
+        <h3 data-i18n="howbot_auto_title">🤖 Automatic Protections (Always Running)</h3>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:14px" data-i18n="howbot_auto_desc">These run 24/7 with no staff involvement. The bot watches every message and server event.</p>
 
         <div class="howbot-section">
           <div class="howbot-item">
-            <div class="howbot-title">⚡ Anti-Spam</div>
+            <div class="howbot-title" data-i18n="howbot_antispam_title">⚡ Anti-Spam</div>
             <div class="howbot-body">If a user sends <strong>5 or more messages within 5 seconds</strong>, the bot immediately:<br>
             1. Deletes the triggering message<br>
             2. Bulk-deletes their recent spam messages (up to 20 fetched, recent filtered)<br>
@@ -348,7 +395,7 @@ select option{background:#40444b}
           </div>
 
           <div class="howbot-item">
-            <div class="howbot-title">📢 Mass Mention Detection</div>
+            <div class="howbot-title" data-i18n="howbot_massmention_title">📢 Mass Mention Detection</div>
             <div class="howbot-body">If a single message contains <strong>3 or more user/role mentions</strong>:<br>
             • <strong>First offence</strong> — message deleted, warning logged<br>
             • <strong>Second offence</strong> — message deleted + user kicked from server<br>
@@ -356,45 +403,43 @@ select option{background:#40444b}
           </div>
 
           <div class="howbot-item">
-            <div class="howbot-title">🔗 Link Filter</div>
+            <div class="howbot-title" data-i18n="howbot_linkfilter_title">🔗 Link Filter</div>
             <div class="howbot-body">All links are blocked unless the sender has one of the four exempt roles. Specific rules:<br>
             • <strong>Discord invite links</strong> — always deleted for everyone, including exempt roles<br>
             • <strong>GIF hosting sites</strong> — always allowed: Tenor, Giphy, Gfycat, Imgur, Klipy<br>
-            • <strong>Images and file attachments sent without any text</strong> — always allowed (not treated as a link)<br>
-            • <strong>Masked links</strong> — even if hidden behind text like <code>[click here](url)</code>, GIF hosts are still blocked if masked<br>
+            • <strong>Images/attachments sent without any text</strong> — always allowed<br>
+            • <strong>Masked links</strong> — even hidden behind text, GIF hosts are still allowed if unmasked<br>
             • All other URLs — deleted and logged<br><br>
             The four exempt role IDs bypass all link filtering (Discord invite links still blocked).</div>
           </div>
 
           <div class="howbot-item">
-            <div class="howbot-title">🤬 Profanity Filter</div>
+            <div class="howbot-title" data-i18n="howbot_profanity_title">🤬 Profanity Filter</div>
             <div class="howbot-body">Monitors all message text for serious slurs and explicit words. Mild words like <em>wtf, shit, ass, damn</em> are intentionally allowed.<br><br>
             When a blocked word is detected:<br>
             1. Message is deleted<br>
             2. User gets a DM explaining the deletion and how many strikes remain<br>
             3. After <strong>4 strikes</strong>, the user receives a formal warning and their counter resets<br><br>
-            The filter handles character substitutions (4 → a, @ → a, 1 → i, $ → s, etc.) and repeated letters to catch bypass attempts. Only applies to message text — images and GIFs are never flagged.</div>
+            The filter handles character substitutions (4 → a, @ → a, 1 → i, $ → s, etc.) and repeated letters to catch bypass attempts.</div>
           </div>
 
           <div class="howbot-item">
-            <div class="howbot-title">🤖 Unauthorized Bot Detection</div>
+            <div class="howbot-title" data-i18n="howbot_botdetect_title">🤖 Unauthorized Bot Detection</div>
             <div class="howbot-body">When any bot joins the server, the bot checks if it is on the whitelist (set via <code>/whitelist</code>).<br>
-            • If <strong>not whitelisted</strong> → bot is kicked, and the Discord user who added it gets a DM notification<br>
-            • If <strong>whitelisted</strong> → bot stays, event is logged as allowed<br><br>
-            This prevents server raids via malicious bots being added.</div>
+            • If <strong>not whitelisted</strong> → bot is kicked, the Discord user who added it gets a DM<br>
+            • If <strong>whitelisted</strong> → bot stays, event is logged as allowed</div>
           </div>
 
           <div class="howbot-item">
-            <div class="howbot-title">🛡️ Dangerous Role Creation</div>
+            <div class="howbot-title" data-i18n="howbot_dangrole_title">🛡️ Dangerous Role Creation</div>
             <div class="howbot-body">When a new role is created with <strong>Administrator permission</strong>:<br>
             • Audit logs are checked to find who created it<br>
             • If the creator is <strong>not</strong> the server owner or a whitelisted owner → role is immediately deleted and logged<br>
-            • If the creator <strong>is</strong> the owner or whitelisted → allowed, but still logged as a warning<br><br>
-            This prevents privilege escalation attacks.</div>
+            • If the creator <strong>is</strong> the owner or whitelisted → allowed, but still logged as a warning</div>
           </div>
 
           <div class="howbot-item">
-            <div class="howbot-title">💣 Mass Channel Deletion (Anti-Nuke)</div>
+            <div class="howbot-title" data-i18n="howbot_antinuke_title">💣 Mass Channel Deletion (Anti-Nuke)</div>
             <div class="howbot-body">Tracks channel deletions per user within a <strong>30-second window</strong>.<br>
             • If someone deletes <strong>4 or more channels in 30 seconds</strong> → all their roles are stripped immediately<br>
             • This neutralizes the threat instantly without banning (in case it was accidental)<br>
@@ -407,13 +452,13 @@ select option{background:#40444b}
           </div>
 
           <div class="howbot-item">
-            <div class="howbot-title">🪝 Webhook Deletion</div>
+            <div class="howbot-title" data-i18n="howbot_webhook_title">🪝 Webhook Deletion</div>
             <div class="howbot-body">Any new webhook created in the server is automatically deleted unless it was created by the server owner or a whitelisted owner.<br>
             Webhooks are a common attack vector for raiding — this removes them before they can be used.</div>
           </div>
 
           <div class="howbot-item">
-            <div class="howbot-title">📝 Message Deletion Tracking (Snipe)</div>
+            <div class="howbot-title" data-i18n="howbot_snipe_title">📝 Message Deletion Tracking (Snipe)</div>
             <div class="howbot-body">Every deleted message in the server is recorded internally — including the content, the author, and who deleted it (if it was deleted by someone else, that is logged too).<br>
             Staff can use <code>/snipe @user</code> to view the last 10 deleted messages from any user.</div>
           </div>
@@ -421,36 +466,43 @@ select option{background:#40444b}
       </div>
 
       <div class="card">
-        <h3>⚡ Manual Commands — Moderation</h3>
+        <h3 data-i18n="howbot_cmd_mod_title">⚡ Manual Commands — Moderation</h3>
         <div class="howbot-section">
           <div class="howbot-item">
             <div class="howbot-title">/ban &lt;user&gt; [reason]</div>
-            <div class="howbot-body">Bans a user from the server. Requires Ban Members permission.<br>
-            • Checks the executor has permission and the target is not a higher role<br>
-            • DMs the banned user their ban reason and the appeal server link<br>
-            • Logs the action to the server log channel</div>
+            <div class="howbot-body">Bans a user from the server using the <strong>bot's own API call</strong> — not Discord's built-in right-click ban.<br><br>
+            What this means:<br>
+            • Requires the executor to have <strong>Ban Members</strong> permission<br>
+            • Checks role hierarchy — you cannot ban someone with a higher role than you<br>
+            • <strong>DMs the banned user</strong> their ban reason + a link to the appeal server before banning<br>
+            • Creates an appeal entry in the system automatically<br>
+            • Logs the action to the server log channel with moderator, target, reason, and timestamp<br><br>
+            <strong>Why not use Discord's built-in ban?</strong> Discord's native ban does not send DMs, does not create appeal entries, and does not log to the panel. Using the bot command ensures all of this happens consistently.</div>
           </div>
           <div class="howbot-item">
             <div class="howbot-title">/kick &lt;user&gt; [reason]</div>
-            <div class="howbot-body">Kicks a user. Requires Kick Members permission.<br>
-            • Role hierarchy is checked before kicking<br>
-            • DMs the user with the reason<br>
-            • Logged to the log channel</div>
+            <div class="howbot-body">Kicks a user from the server using the <strong>bot's API</strong>, not Discord's built-in right-click kick.<br><br>
+            What this means:<br>
+            • Requires <strong>Kick Members</strong> permission<br>
+            • Checks role hierarchy before kicking<br>
+            • <strong>DMs the user</strong> with the reason before kicking them<br>
+            • Logs the action to the server log channel<br><br>
+            <strong>Why not use Discord's built-in kick?</strong> Discord's native kick sends no DM and creates no log entry in the panel. The bot command guarantees the user is informed and all actions are tracked.</div>
           </div>
           <div class="howbot-item">
             <div class="howbot-title">/timeout &lt;user&gt; &lt;minutes&gt; [reason]</div>
-            <div class="howbot-body">Times out a user for the specified number of minutes (max ~28 days).<br>
-            • Requires Moderate Members permission<br>
+            <div class="howbot-body">Times out a user for the specified number of minutes (max ~28 days). Requires <strong>Moderate Members</strong> permission.<br>
             • DMs the user with the duration and reason<br>
-            • Logged</div>
+            • Logged to the log channel with full details</div>
           </div>
           <div class="howbot-item">
             <div class="howbot-title">/warn &lt;user&gt; [reason]</div>
             <div class="howbot-body">Issues a formal warning. Warns are tracked permanently per guild.<br>
             • Warn 1 → 24-hour timeout<br>
             • Warn 2 → 48-hour timeout<br>
-            • Warn 3+ → ban (with appeal DM)<br>
-            • Each warn is logged and viewable via /warns</div>
+            • Warn 3+ → ban (with appeal DM sent automatically)<br>
+            • Each warn is logged and viewable via <code>/warns</code><br><br>
+            <em>Note: bans triggered by the 3rd warn go through the same bot ban flow — DM sent, appeal entry created, fully logged.</em></div>
           </div>
           <div class="howbot-item">
             <div class="howbot-title">/warns &lt;user&gt;</div>
@@ -458,7 +510,7 @@ select option{background:#40444b}
           </div>
           <div class="howbot-item">
             <div class="howbot-title">/clearwarns &lt;user&gt;</div>
-            <div class="howbot-body">Clears all warnings for a user. Requires ban permissions. Logged.</div>
+            <div class="howbot-body">Clears all warnings for a user. Requires ban permissions. Action is logged.</div>
           </div>
           <div class="howbot-item">
             <div class="howbot-title">/purge &lt;amount&gt; [@user]</div>
@@ -477,7 +529,7 @@ select option{background:#40444b}
       </div>
 
       <div class="card">
-        <h3>🔧 Manual Commands — Utility &amp; Config</h3>
+        <h3 data-i18n="howbot_cmd_util_title">🔧 Manual Commands — Utility &amp; Config</h3>
         <div class="howbot-section">
           <div class="howbot-item">
             <div class="howbot-title">/userinfo [@user]</div>
@@ -518,39 +570,37 @@ select option{background:#40444b}
       </div>
 
       <div class="card">
-        <h3>📩 Ban Appeal System</h3>
-        <p style="font-size:13px;color:var(--muted);margin-bottom:14px">Runs entirely via Discord DMs — users interact with the bot directly in their private messages.</p>
+        <h3 data-i18n="howbot_appeals_title">📩 Ban Appeal System</h3>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:14px" data-i18n="howbot_appeals_desc">Runs entirely via Discord DMs — users interact with the bot directly in their private messages.</p>
         <div class="howbot-section">
           <div class="howbot-item">
-            <div class="howbot-title">How Appeals Start</div>
+            <div class="howbot-title" data-i18n="howbot_appeal_start_title">How Appeals Start</div>
             <div class="howbot-body">The appeal system posts a message in the appeal server with two buttons: <strong>Server Ban Appeal</strong> and <strong>In-Game Ban Appeal</strong>.<br>
             When a user clicks, the bot checks if they are actually banned (for server appeals), then DMs them to begin the questionnaire.</div>
           </div>
           <div class="howbot-item">
-            <div class="howbot-title">Server Ban Appeal (12 Questions)</div>
+            <div class="howbot-title" data-i18n="howbot_appeal_server_title">Server Ban Appeal (12 Questions)</div>
             <div class="howbot-body">The bot asks 12 questions one at a time via DM:<br>
             username confirmation → ban date → known reason → fairness explanation → rule compliance → prior warns → conflicts → other parties involved → evidence → their perspective → what they'd do differently → anything else<br><br>
             The bot fetches the actual ban reason from the main server and includes it in the appeal embed.</div>
           </div>
           <div class="howbot-item">
-            <div class="howbot-title">In-Game Ban Appeal</div>
+            <div class="howbot-title" data-i18n="howbot_appeal_game_title">In-Game Ban Appeal</div>
             <div class="howbot-body">Starts with asking why they were banned. If the answer mentions anti-cheat keywords (EAC, VAC, BattlEye, etc.) → the bot flags it as an anti-cheat ban, does not accept normal appeals, and asks for a video recording instead.<br>
             For normal game bans → asks for a screenshot of the ban message, then 6 more questions.</div>
           </div>
           <div class="howbot-item">
-            <div class="howbot-title">AI Detection</div>
-            <div class="howbot-body">After the user completes all questions, their combined answers are analyzed by the built-in AI detector before submission.<br><br>
-            The detector checks for:<br>
-            • Known AI phrases: <em>"I sincerely apologize"</em>, <em>"Going forward"</em>, <em>"I take full responsibility"</em>, <em>"Furthermore"</em>, etc.<br>
-            • Overly formal transition words (Moreover, Consequently, In conclusion…)<br>
-            • Uniform sentence lengths (AI writes consistently; humans vary)<br>
-            • Multiple structured paragraphs<br>
-            • Overly formal vocabulary (sincerely, humbly, wholeheartedly, utmost…)<br>
-            • Human markers that reduce the score: casual slang, lowercase i, short answers, contractions<br><br>
-            If AI is detected → appeal rejected, user gets a DM explaining why and can try again. If it passes → appeal is submitted to the appeal channel with an AI scan result field.</div>
+            <div class="howbot-title" data-i18n="howbot_appeal_ai_title">AI Detection</div>
+            <div class="howbot-body">After completing all questions, combined answers are analyzed by the built-in AI detector before submission.<br><br>
+            The detector identifies writing patterns from major AI models:<br>
+            • <strong>ChatGPT patterns</strong> — "I sincerely apologize", "Going forward", "I take full responsibility", numbered lists, structured paragraphs<br>
+            • <strong>Claude patterns</strong> — "I'd like to be transparent", hedging phrases, "To be clear", over-balanced perspective<br>
+            • <strong>Gemini patterns</strong> — "Certainly", "I would like to emphasize", comprehensive enumeration, "Please know that"<br>
+            • <strong>Universal AI signals</strong> — formal transition words (Furthermore, Moreover, Consequently), uniform sentence lengths, perfect grammar with zero typos, zero emotional language, no personal specifics, overly formal vocabulary<br><br>
+            If AI is detected → appeal rejected, user DM'd with explanation and can try again. If it passes → submitted to appeal channel with AI scan result.</div>
           </div>
           <div class="howbot-item">
-            <div class="howbot-title">Staff Review</div>
+            <div class="howbot-title" data-i18n="howbot_appeal_staff_title">Staff Review</div>
             <div class="howbot-body">Approved appeals are posted in the appeal channel with Approve/Deny buttons visible to staff with the Approver role.<br>
             • Clicking either button opens a modal asking for a written reason<br>
             • The reason is sent to the user via DM only (not posted publicly)<br>
@@ -562,77 +612,72 @@ select option{background:#40444b}
       </div>
 
       <div class="card">
-        <h3>🌐 Web Panel</h3>
+        <h3 data-i18n="howbot_panel_title">🌐 Web Panel</h3>
         <div class="howbot-section">
           <div class="howbot-item">
-            <div class="howbot-title">Login</div>
+            <div class="howbot-title" data-i18n="howbot_panel_login_title">Login</div>
             <div class="howbot-body">Two login methods:<br>
-            • <strong>Password</strong> — enter username and password (bcrypt-hashed, never stored in plain inside the session)<br>
+            • <strong>Password</strong> — enter username and password (bcrypt-hashed, never stored in plain text)<br>
             • <strong>QR Token</strong> — paste the token from your bot DM to log in without a username or password<br><br>
             Sessions last 7 days via a secure HTTP-only JWT cookie.</div>
           </div>
           <div class="howbot-item">
-            <div class="howbot-title">Access Levels</div>
+            <div class="howbot-title" data-i18n="howbot_panel_access_title">Access Levels</div>
             <div class="howbot-body">The panel checks your Discord roles live on every page load:
             <table style="margin-top:8px;font-size:12px">
-              <tr><th style="padding:4px 8px">Level</th><th style="padding:4px 8px">How it's assigned</th><th style="padding:4px 8px">Panel access</th></tr>
-              <tr><td style="padding:4px 8px"><strong>Guest</strong></td><td style="padding:4px 8px">No matching role</td><td style="padding:4px 8px">Overview, Commands, Settings</td></tr>
-              <tr><td style="padding:4px 8px"><strong>Mod</strong></td><td style="padding:4px 8px">Kick Members or Moderate Members perm</td><td style="padding:4px 8px">+ Logs, Moderation (timeout/warn)</td></tr>
-              <tr><td style="padding:4px 8px"><strong>Admin</strong></td><td style="padding:4px 8px">Ban Members or Manage Guild perm</td><td style="padding:4px 8px">+ Appeals, Kick, Ban</td></tr>
-              <tr><td style="padding:4px 8px"><strong>Administrator</strong></td><td style="padding:4px 8px">Administrator perm</td><td style="padding:4px 8px">+ Shift User</td></tr>
-              <tr><td style="padding:4px 8px"><strong>Whitelist</strong></td><td style="padding:4px 8px">Added via /whitelistowner</td><td style="padding:4px 8px">+ Accounts</td></tr>
-              <tr><td style="padding:4px 8px"><strong>Owner</strong></td><td style="padding:4px 8px">Server owner</td><td style="padding:4px 8px">Everything</td></tr>
+              <tr><th>Level</th><th>How it's assigned</th><th>Panel access</th></tr>
+              <tr><td><strong>Guest</strong></td><td>No matching role</td><td>Overview, Commands, Settings</td></tr>
+              <tr><td><strong>Mod</strong></td><td>Kick / Moderate Members perm</td><td>+ Logs, Moderation (timeout/warn)</td></tr>
+              <tr><td><strong>Admin</strong></td><td>Ban / Manage Guild perm</td><td>+ Appeals, Kick, Ban</td></tr>
+              <tr><td><strong>Administrator</strong></td><td>Administrator perm</td><td>+ Shift User</td></tr>
+              <tr><td><strong>Whitelist</strong></td><td>Added via /whitelistowner</td><td>+ Accounts</td></tr>
+              <tr><td><strong>Owner</strong></td><td>Server owner</td><td>Everything</td></tr>
             </table></div>
           </div>
           <div class="howbot-item">
-            <div class="howbot-title">Moderation (Web)</div>
+            <div class="howbot-title" data-i18n="howbot_panel_mod_title">Moderation (Web)</div>
             <div class="howbot-body">Staff can take moderation actions on Discord users by entering their User ID:<br>
             • <strong>Timeout</strong> — set duration in minutes (up to 28 days)<br>
-            • <strong>Kick</strong> — removes from server, no ban<br>
-            • <strong>Ban</strong> — permanent ban, DM sent to user with appeal link, appeal entry created in the system<br>
+            • <strong>Kick</strong> — removes from server, DM sent, logged<br>
+            • <strong>Ban</strong> — permanent ban, DM sent with appeal link, appeal entry created<br>
             • <strong>Warn</strong> — adds a warn entry, DMs the user<br>
             All web actions are logged to the server log channel with the staff member's username.</div>
           </div>
           <div class="howbot-item">
-            <div class="howbot-title">Logs</div>
+            <div class="howbot-title" data-i18n="howbot_panel_logs_title">Logs</div>
             <div class="howbot-body">Displays the last 200 moderation actions recorded by the bot — including automatic protections (spam timeouts, link deletions, anti-nuke actions) and manual commands. Each log shows the action title, description, and timestamp.</div>
           </div>
           <div class="howbot-item">
-            <div class="howbot-title">Appeals (Web)</div>
+            <div class="howbot-title" data-i18n="howbot_panel_appeals_title">Appeals (Web)</div>
             <div class="howbot-body">Shows all submitted appeals with filtering by status (pending / approved / denied). Displays the user, appeal type (server/game), status, submission date, and who reviewed it. Appeals are also handled via Discord buttons in the appeal channel — the web panel is read-only for this.</div>
           </div>
           <div class="howbot-item">
-            <div class="howbot-title">Settings</div>
+            <div class="howbot-title" data-i18n="howbot_panel_settings_title">Settings</div>
             <div class="howbot-body">• <strong>Theme</strong> — choose panel color: Default (purple), Red, Blue, Green, Light<br>
-            • <strong>Language</strong> — save your preferred language preference (20+ options)<br>
+            • <strong>Language</strong> — change the panel display language (20+ options, changes all UI text)<br>
             • <strong>Change Password</strong> — enter new password → bot DMs you a confirm button → click confirm in Discord → password updates instantly<br>
             • <strong>Account Info</strong> — shows your username, Discord ID, and current access level</div>
           </div>
           <div class="howbot-item">
-            <div class="howbot-title">Shift User</div>
+            <div class="howbot-title" data-i18n="howbot_panel_shift_title">Shift User</div>
             <div class="howbot-body">Transfers your panel account to a different Discord user (Administrator+ only):<br>
-            • If the target has <strong>no existing account</strong> → bot DMs them with Accept/Decline buttons. On accept, an account is created with their Discord username and a random password. QR code is included in the DM.<br>
-            • If the target <strong>already has an account</strong> → this account is immediately reassigned to them. They are DM'd about the transfer.<br>
-            • Server owners and whitelisted users are always notified of any shift.</div>
+            • If the target has <strong>no existing account</strong> → bot DMs them with Accept/Decline buttons<br>
+            • If the target <strong>already has an account</strong> → this account is immediately reassigned to them<br>
+            • Server owners and whitelisted users are always notified of any shift</div>
           </div>
           <div class="howbot-item">
-            <div class="howbot-title">Accounts (Owner / Whitelist only)</div>
-            <div class="howbot-body">Lists every panel account with:<br>
-            • Username<br>
-            • Linked Discord ID<br>
-            • The password (stored at creation time)<br>
-            • Creation date<br>
-            Accounts can be deleted from this page. You cannot delete your own account.</div>
+            <div class="howbot-title" data-i18n="howbot_panel_accounts_title">Accounts (Owner / Whitelist only)</div>
+            <div class="howbot-body">Lists every panel account with username, linked Discord ID, password (stored at creation time), and creation date. Accounts can be deleted from this page. You cannot delete your own account.</div>
           </div>
         </div>
       </div>
 
       <div class="card">
-        <h3>📋 Logging</h3>
+        <h3 data-i18n="howbot_logging_title">📋 Logging</h3>
         <div class="howbot-section">
           <div class="howbot-item">
-            <div class="howbot-title">What Gets Logged</div>
-            <div class="howbot-body">Every significant action is logged to the designated server log channel and stored in the bot's data file for the web panel:<br>
+            <div class="howbot-title" data-i18n="howbot_log_what_title">What Gets Logged</div>
+            <div class="howbot-body">Every significant action is logged to the designated server log channel and stored for the web panel:<br>
             • All moderation actions (ban, kick, timeout, warn, purge, lockdown)<br>
             • Anti-spam triggers<br>
             • Mass mention warnings and kicks<br>
@@ -645,15 +690,15 @@ select option{background:#40444b}
             • Web panel moderation actions (with staff username)</div>
           </div>
           <div class="howbot-item">
-            <div class="howbot-title">Log Channel Protection</div>
+            <div class="howbot-title" data-i18n="howbot_log_protect_title">Log Channel Protection</div>
             <div class="howbot-body">The log channel is set to a specific channel ID. If that channel is deleted:<br>
             1. The deleter is immediately banned<br>
-            2. A new log channel is created with restricted permissions (only Administrators and the bot can view it)<br>
+            2. A new log channel is created with restricted permissions<br>
             3. A full incident report is posted — who deleted it, old channel ID, new channel ID<br>
             4. The new channel ID is saved so logging continues seamlessly</div>
           </div>
           <div class="howbot-item">
-            <div class="howbot-title">Data Storage</div>
+            <div class="howbot-title" data-i18n="howbot_log_storage_title">Data Storage</div>
             <div class="howbot-body">All persistent data is stored in <code>data/botdata.json</code>:<br>
             • Warns per guild per user<br>
             • Whitelisted bots and owners<br>
@@ -669,27 +714,380 @@ select option{background:#40444b}
         </div>
       </div>
 
+      <!-- Read acknowledgement -->
       <div class="card" id="readAllCard" style="border:2px solid rgba(114,137,218,.35);background:rgba(114,137,218,.06)">
         <div style="display:flex;align-items:flex-start;gap:14px">
           <input type="checkbox" id="readAllCheck" onchange="onReadAllChange(this)"
             style="width:20px;height:20px;flex-shrink:0;margin-top:2px;accent-color:var(--accent);cursor:pointer">
-          <div>
-            <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:4px">I have read all the guides above</div>
-            <div style="font-size:13px;color:var(--muted);line-height:1.5">By checking this box you confirm you have read and understood how the SEB Security bot works, including auto-protections, moderation commands, the appeal system, and the web panel.</div>
-            <div id="readAllDone" style="display:none;margin-top:10px;font-size:13px;font-weight:600;color:var(--green)">✅ Acknowledged — you're all set!</div>
+          <div style="flex:1">
+            <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:4px" data-i18n="howbot_read_check">I have read all the guides above</div>
+            <div style="font-size:13px;color:var(--muted);line-height:1.5" data-i18n="howbot_read_confirm">By checking this box you confirm you have read and understood how the SEB Security bot works.</div>
+            <div id="readAllDone" style="display:none;margin-top:10px;font-size:13px;font-weight:600;color:var(--green)" data-i18n="howbot_read_done">✅ Acknowledged — you're all set!</div>
+            <div class="proceed-btn-wrap" id="proceedBtnWrap">
+              <button class="btn btn-success" onclick="proceedToPanel()" style="margin-top:12px" data-i18n="howbot_proceed">✅ Proceed to Panel</button>
+            </div>
           </div>
         </div>
       </div>
 
-    </div>
+    </div><!-- end page-howbot -->
 
   </main>
 </div>
 
 <script>
+// ─── Translation strings ────────────────────────────────────────────────────
+const LANGS = {
+  en: {
+    topbar_subtitle:"Control Panel",topbar_logout:"Logout",
+    status_checking:"Checking...",status_online:"Online",status_offline:"Offline",
+    nav_main:"Main",nav_overview:"Overview",nav_commands:"Commands",nav_moderation:"Moderation",
+    nav_logs:"Logs",nav_appeals:"Appeals",nav_account:"Account",nav_settings:"Settings",
+    nav_shift:"Shift User",nav_accounts:"Accounts",nav_info:"Info",nav_howbot:"How Bot Works",
+    stat_appeals:"Appeals",stat_total:"Total",stat_pending:"Pending",stat_awaiting:"Awaiting review",
+    stat_logs:"Logs",stat_recorded:"Recorded",stat_bot:"Bot",
+    overview_welcome:"Welcome to the SEB Security control panel.",
+    overview_desc:"Use the sidebar to navigate. Your access level controls which sections are visible.",
+    mod_user_id:"Discord User ID",mod_user_id_ph:"e.g. 123456789012345678",
+    mod_duration:"Duration (minutes)",mod_duration_ph:"e.g. 60",
+    mod_reason:"Reason",mod_reason_ph:"Reason for this action",mod_optional:"(optional)",
+    mod_execute:"Execute Action",mod_timeout:"⏱️ Timeout",mod_kick:"👢 Kick",mod_ban:"🔨 Ban",mod_warn:"⚠️ Warn",
+    mod_apply_timeout:"⏱️ Apply Timeout",mod_kick_user:"👢 Kick User",mod_ban_user:"🔨 Ban User",mod_warn_user:"⚠️ Warn User",
+    mod_access_title:"Access Level Guide",
+    level_mod:"Moderator",level_mod_desc:"Timeout, Warn",
+    level_admin:"Admin",level_admin_desc:"Timeout, Warn, Kick, Ban (appeal sent on ban)",
+    level_owner:"Owner / Whitelist",level_owner_desc:"All actions",
+    page_logs:"Moderation Logs",logs_empty:"No logs yet",
+    appeals_all:"All",appeals_pending:"Pending",appeals_approved:"Approved",appeals_denied:"Denied",
+    appeals_col_user:"User",appeals_col_type:"Type",appeals_col_status:"Status",
+    appeals_col_submitted:"Submitted",appeals_col_reviewed:"Reviewed By",
+    appeals_approve:"Approve",appeals_deny:"Deny",
+    loading:"Loading...",no_appeals:"No appeals yet",
+    settings_theme:"Panel Theme",settings_color:"Color",settings_language:"Language",
+    settings_display_language:"Display Language",settings_change_password:"Change Password",
+    settings_pw_desc:"After submitting, the bot will DM you on Discord to confirm the change.",
+    settings_new_password:"New Password",settings_pw_placeholder:"Minimum 6 characters",
+    settings_confirm_password:"Confirm New Password",settings_confirm_placeholder:"Repeat new password",
+    settings_request_change:"Request Change via DM",settings_account_info:"Account Info",
+    settings_username_label:"Username:",settings_access_label:"Access Level:",settings_discord_label:"Discord ID:",
+    settings_pw_match:"Passwords do not match.",settings_pw_short:"Password must be at least 6 characters.",
+    settings_pw_sent:"✅ DM sent. Confirm in Discord to apply.",
+    shift_desc:"Shift your web panel account to a different Discord user.",
+    shift_target:"Target Discord User ID",shift_target_ph:"e.g. 123456789012345678",shift_btn:"Shift Account",
+    accounts_loading:"Loading accounts...",accounts_delete:"Delete",
+    mandatory_title:"Before you continue — please read everything below.",
+    mandatory_desc:"As a staff member, you are required to read and understand how the bot operates. Tick the checkbox at the bottom when done.",
+    howbot_intro:"A complete reference for everything the bot does — automatic protections, manual commands, the appeal system, and the web panel.",
+    howbot_auto_title:"🤖 Automatic Protections (Always Running)",
+    howbot_auto_desc:"These run 24/7 with no staff involvement.",
+    howbot_antispam_title:"⚡ Anti-Spam",howbot_massmention_title:"📢 Mass Mention Detection",
+    howbot_linkfilter_title:"🔗 Link Filter",howbot_profanity_title:"🤬 Profanity Filter",
+    howbot_botdetect_title:"🤖 Unauthorized Bot Detection",howbot_dangrole_title:"🛡️ Dangerous Role Creation",
+    howbot_antinuke_title:"💣 Mass Channel Deletion (Anti-Nuke)",howbot_webhook_title:"🪝 Webhook Deletion",
+    howbot_snipe_title:"📝 Message Deletion Tracking (Snipe)",
+    howbot_cmd_mod_title:"⚡ Manual Commands — Moderation",
+    howbot_cmd_util_title:"🔧 Manual Commands — Utility & Config",
+    howbot_appeals_title:"📩 Ban Appeal System",howbot_appeals_desc:"Runs entirely via Discord DMs.",
+    howbot_appeal_start_title:"How Appeals Start",howbot_appeal_server_title:"Server Ban Appeal (12 Questions)",
+    howbot_appeal_game_title:"In-Game Ban Appeal",howbot_appeal_ai_title:"AI Detection",howbot_appeal_staff_title:"Staff Review",
+    howbot_panel_title:"🌐 Web Panel",howbot_panel_login_title:"Login",howbot_panel_access_title:"Access Levels",
+    howbot_panel_mod_title:"Moderation (Web)",howbot_panel_logs_title:"Logs",howbot_panel_appeals_title:"Appeals (Web)",
+    howbot_panel_settings_title:"Settings",howbot_panel_shift_title:"Shift User",howbot_panel_accounts_title:"Accounts",
+    howbot_logging_title:"📋 Logging",howbot_log_what_title:"What Gets Logged",
+    howbot_log_protect_title:"Log Channel Protection",howbot_log_storage_title:"Data Storage",
+    howbot_read_check:"I have read all the guides above",
+    howbot_read_confirm:"By checking this box you confirm you have read and understood how the SEB Security bot works.",
+    howbot_read_done:"✅ Acknowledged — you're all set!",howbot_proceed:"✅ Proceed to Panel",
+  },
+  es: {
+    topbar_subtitle:"Panel de Control",topbar_logout:"Cerrar sesión",
+    status_checking:"Verificando...",status_online:"En línea",status_offline:"Desconectado",
+    nav_main:"Principal",nav_overview:"Resumen",nav_commands:"Comandos",nav_moderation:"Moderación",
+    nav_logs:"Registros",nav_appeals:"Apelaciones",nav_account:"Cuenta",nav_settings:"Configuración",
+    nav_shift:"Cambiar usuario",nav_accounts:"Cuentas",nav_info:"Información",nav_howbot:"Cómo funciona el bot",
+    stat_appeals:"Apelaciones",stat_total:"Total",stat_pending:"Pendiente",stat_awaiting:"En espera de revisión",
+    stat_logs:"Registros",stat_recorded:"Registrado",stat_bot:"Bot",
+    overview_welcome:"Bienvenido al panel de control de SEB Security.",
+    overview_desc:"Usa la barra lateral para navegar. Tu nivel de acceso controla qué secciones son visibles.",
+    mod_user_id:"ID de usuario de Discord",mod_user_id_ph:"ej. 123456789012345678",
+    mod_duration:"Duración (minutos)",mod_duration_ph:"ej. 60",
+    mod_reason:"Motivo",mod_reason_ph:"Motivo de esta acción",mod_optional:"(opcional)",
+    mod_execute:"Ejecutar acción",mod_timeout:"⏱️ Silenciar",mod_kick:"👢 Expulsar",mod_ban:"🔨 Banear",mod_warn:"⚠️ Advertir",
+    mod_apply_timeout:"⏱️ Aplicar silencio",mod_kick_user:"👢 Expulsar usuario",mod_ban_user:"🔨 Banear usuario",mod_warn_user:"⚠️ Advertir usuario",
+    mod_access_title:"Guía de niveles de acceso",
+    level_mod:"Moderador",level_mod_desc:"Silenciar, Advertir",
+    level_admin:"Admin",level_admin_desc:"Silenciar, Advertir, Expulsar, Banear",
+    level_owner:"Propietario / Lista blanca",level_owner_desc:"Todas las acciones",
+    page_logs:"Registros de moderación",logs_empty:"Sin registros aún",
+    appeals_all:"Todos",appeals_pending:"Pendiente",appeals_approved:"Aprobado",appeals_denied:"Denegado",
+    appeals_col_user:"Usuario",appeals_col_type:"Tipo",appeals_col_status:"Estado",
+    appeals_col_submitted:"Enviado",appeals_col_reviewed:"Revisado por",
+    appeals_approve:"Aprobar",appeals_deny:"Denegar",
+    loading:"Cargando...",no_appeals:"Sin apelaciones aún",
+    settings_theme:"Tema del panel",settings_color:"Color",settings_language:"Idioma",
+    settings_display_language:"Idioma de visualización",settings_change_password:"Cambiar contraseña",
+    settings_pw_desc:"Después de enviar, el bot te enviará un MD en Discord para confirmar el cambio.",
+    settings_new_password:"Nueva contraseña",settings_pw_placeholder:"Mínimo 6 caracteres",
+    settings_confirm_password:"Confirmar nueva contraseña",settings_confirm_placeholder:"Repite la nueva contraseña",
+    settings_request_change:"Solicitar cambio por MD",settings_account_info:"Información de cuenta",
+    settings_username_label:"Nombre de usuario:",settings_access_label:"Nivel de acceso:",settings_discord_label:"ID de Discord:",
+    settings_pw_match:"Las contraseñas no coinciden.",settings_pw_short:"La contraseña debe tener al menos 6 caracteres.",
+    settings_pw_sent:"✅ MD enviado. Confirma en Discord para aplicar.",
+    shift_desc:"Transfiere tu cuenta del panel a otro usuario de Discord.",
+    shift_target:"ID de usuario de Discord objetivo",shift_target_ph:"ej. 123456789012345678",shift_btn:"Transferir cuenta",
+    accounts_loading:"Cargando cuentas...",accounts_delete:"Eliminar",
+    mandatory_title:"Antes de continuar — lee todo lo que aparece abajo.",
+    mandatory_desc:"Como miembro del personal, debes leer y entender cómo funciona el bot. Marca la casilla al final cuando hayas terminado.",
+    howbot_intro:"Una referencia completa de todo lo que hace el bot.",
+    howbot_auto_title:"🤖 Protecciones automáticas (siempre activas)",
+    howbot_auto_desc:"Funcionan 24/7 sin intervención del personal.",
+    howbot_antispam_title:"⚡ Anti-Spam",howbot_massmention_title:"📢 Detección de menciones masivas",
+    howbot_linkfilter_title:"🔗 Filtro de enlaces",howbot_profanity_title:"🤬 Filtro de palabrotas",
+    howbot_botdetect_title:"🤖 Detección de bots no autorizados",howbot_dangrole_title:"🛡️ Creación de roles peligrosos",
+    howbot_antinuke_title:"💣 Eliminación masiva de canales (Anti-Nuke)",howbot_webhook_title:"🪝 Eliminación de webhooks",
+    howbot_snipe_title:"📝 Seguimiento de eliminación de mensajes",
+    howbot_cmd_mod_title:"⚡ Comandos manuales — Moderación",
+    howbot_cmd_util_title:"🔧 Comandos manuales — Utilidad y configuración",
+    howbot_appeals_title:"📩 Sistema de apelaciones de ban",howbot_appeals_desc:"Funciona completamente por MD de Discord.",
+    howbot_appeal_start_title:"Cómo empiezan las apelaciones",howbot_appeal_server_title:"Apelación de ban del servidor (12 preguntas)",
+    howbot_appeal_game_title:"Apelación de ban del juego",howbot_appeal_ai_title:"Detección de IA",howbot_appeal_staff_title:"Revisión del personal",
+    howbot_panel_title:"🌐 Panel web",howbot_panel_login_title:"Inicio de sesión",howbot_panel_access_title:"Niveles de acceso",
+    howbot_panel_mod_title:"Moderación (web)",howbot_panel_logs_title:"Registros",howbot_panel_appeals_title:"Apelaciones (web)",
+    howbot_panel_settings_title:"Configuración",howbot_panel_shift_title:"Cambiar usuario",howbot_panel_accounts_title:"Cuentas",
+    howbot_logging_title:"📋 Registro",howbot_log_what_title:"Qué se registra",
+    howbot_log_protect_title:"Protección del canal de registro",howbot_log_storage_title:"Almacenamiento de datos",
+    howbot_read_check:"He leído todas las guías anteriores",
+    howbot_read_confirm:"Al marcar esta casilla confirmas que has leído y entendido cómo funciona SEB Security.",
+    howbot_read_done:"✅ Reconocido — ¡estás listo!",howbot_proceed:"✅ Continuar al panel",
+  },
+  fr: {
+    topbar_subtitle:"Panneau de contrôle",topbar_logout:"Déconnexion",
+    status_checking:"Vérification...",status_online:"En ligne",status_offline:"Hors ligne",
+    nav_main:"Principal",nav_overview:"Vue d'ensemble",nav_commands:"Commandes",nav_moderation:"Modération",
+    nav_logs:"Journaux",nav_appeals:"Appels",nav_account:"Compte",nav_settings:"Paramètres",
+    nav_shift:"Transférer",nav_accounts:"Comptes",nav_info:"Informations",nav_howbot:"Comment fonctionne le bot",
+    stat_appeals:"Appels",stat_total:"Total",stat_pending:"En attente",stat_awaiting:"En attente de révision",
+    stat_logs:"Journaux",stat_recorded:"Enregistré",stat_bot:"Bot",
+    overview_welcome:"Bienvenue sur le panneau de contrôle SEB Security.",
+    overview_desc:"Utilisez la barre latérale pour naviguer. Votre niveau d'accès contrôle les sections visibles.",
+    mod_user_id:"ID utilisateur Discord",mod_user_id_ph:"ex. 123456789012345678",
+    mod_duration:"Durée (minutes)",mod_duration_ph:"ex. 60",
+    mod_reason:"Raison",mod_reason_ph:"Raison de cette action",mod_optional:"(optionnel)",
+    mod_execute:"Exécuter l'action",mod_timeout:"⏱️ Temporiser",mod_kick:"👢 Expulser",mod_ban:"🔨 Bannir",mod_warn:"⚠️ Avertir",
+    mod_apply_timeout:"⏱️ Appliquer la temporisation",mod_kick_user:"👢 Expulser l'utilisateur",mod_ban_user:"🔨 Bannir l'utilisateur",mod_warn_user:"⚠️ Avertir l'utilisateur",
+    mod_access_title:"Guide des niveaux d'accès",
+    level_mod:"Modérateur",level_mod_desc:"Temporisation, Avertissement",
+    level_admin:"Admin",level_admin_desc:"Temporisation, Avertissement, Expulsion, Bannissement",
+    level_owner:"Propriétaire / Liste blanche",level_owner_desc:"Toutes les actions",
+    page_logs:"Journaux de modération",logs_empty:"Aucun journal",
+    appeals_all:"Tous",appeals_pending:"En attente",appeals_approved:"Approuvé",appeals_denied:"Refusé",
+    appeals_col_user:"Utilisateur",appeals_col_type:"Type",appeals_col_status:"Statut",
+    appeals_col_submitted:"Soumis",appeals_col_reviewed:"Examiné par",
+    appeals_approve:"Approuver",appeals_deny:"Refuser",
+    loading:"Chargement...",no_appeals:"Aucun appel",
+    settings_theme:"Thème du panneau",settings_color:"Couleur",settings_language:"Langue",
+    settings_display_language:"Langue d'affichage",settings_change_password:"Changer le mot de passe",
+    settings_pw_desc:"Après la soumission, le bot vous enverra un DM sur Discord pour confirmer.",
+    settings_new_password:"Nouveau mot de passe",settings_pw_placeholder:"Minimum 6 caractères",
+    settings_confirm_password:"Confirmer le nouveau mot de passe",settings_confirm_placeholder:"Répétez le nouveau mot de passe",
+    settings_request_change:"Demander un changement par DM",settings_account_info:"Informations du compte",
+    settings_username_label:"Nom d'utilisateur :",settings_access_label:"Niveau d'accès :",settings_discord_label:"ID Discord :",
+    settings_pw_match:"Les mots de passe ne correspondent pas.",settings_pw_short:"Le mot de passe doit comporter au moins 6 caractères.",
+    settings_pw_sent:"✅ DM envoyé. Confirmez sur Discord pour appliquer.",
+    shift_desc:"Transférez votre compte du panneau à un autre utilisateur Discord.",
+    shift_target:"ID de l'utilisateur Discord cible",shift_target_ph:"ex. 123456789012345678",shift_btn:"Transférer le compte",
+    accounts_loading:"Chargement des comptes...",accounts_delete:"Supprimer",
+    mandatory_title:"Avant de continuer — veuillez lire tout ce qui suit.",
+    mandatory_desc:"En tant que membre du personnel, vous devez lire et comprendre le fonctionnement du bot. Cochez la case en bas quand vous avez terminé.",
+    howbot_intro:"Référence complète de tout ce que fait le bot.",
+    howbot_auto_title:"🤖 Protections automatiques (toujours actives)",
+    howbot_auto_desc:"Fonctionnent 24h/24 sans intervention du personnel.",
+    howbot_antispam_title:"⚡ Anti-Spam",howbot_massmention_title:"📢 Détection des mentions massives",
+    howbot_linkfilter_title:"🔗 Filtre de liens",howbot_profanity_title:"🤬 Filtre de grossièretés",
+    howbot_botdetect_title:"🤖 Détection de bots non autorisés",howbot_dangrole_title:"🛡️ Création de rôles dangereux",
+    howbot_antinuke_title:"💣 Suppression de canaux en masse (Anti-Nuke)",howbot_webhook_title:"🪝 Suppression de webhooks",
+    howbot_snipe_title:"📝 Suivi de la suppression des messages",
+    howbot_cmd_mod_title:"⚡ Commandes manuelles — Modération",
+    howbot_cmd_util_title:"🔧 Commandes manuelles — Utilitaire et configuration",
+    howbot_appeals_title:"📩 Système d'appel de bannissement",howbot_appeals_desc:"Fonctionne entièrement via DM Discord.",
+    howbot_appeal_start_title:"Comment démarrent les appels",howbot_appeal_server_title:"Appel de ban du serveur (12 questions)",
+    howbot_appeal_game_title:"Appel de ban du jeu",howbot_appeal_ai_title:"Détection IA",howbot_appeal_staff_title:"Examen du personnel",
+    howbot_panel_title:"🌐 Panneau web",howbot_panel_login_title:"Connexion",howbot_panel_access_title:"Niveaux d'accès",
+    howbot_panel_mod_title:"Modération (web)",howbot_panel_logs_title:"Journaux",howbot_panel_appeals_title:"Appels (web)",
+    howbot_panel_settings_title:"Paramètres",howbot_panel_shift_title:"Transférer",howbot_panel_accounts_title:"Comptes",
+    howbot_logging_title:"📋 Journalisation",howbot_log_what_title:"Ce qui est enregistré",
+    howbot_log_protect_title:"Protection du canal de journal",howbot_log_storage_title:"Stockage des données",
+    howbot_read_check:"J'ai lu tous les guides ci-dessus",
+    howbot_read_confirm:"En cochant cette case, vous confirmez avoir lu et compris le fonctionnement de SEB Security.",
+    howbot_read_done:"✅ Reconnu — vous êtes prêt !",howbot_proceed:"✅ Accéder au panneau",
+  },
+  de: {
+    topbar_subtitle:"Kontrollpanel",topbar_logout:"Abmelden",
+    status_checking:"Prüfe...",status_online:"Online",status_offline:"Offline",
+    nav_main:"Hauptmenü",nav_overview:"Übersicht",nav_commands:"Befehle",nav_moderation:"Moderation",
+    nav_logs:"Protokolle",nav_appeals:"Einsprüche",nav_account:"Konto",nav_settings:"Einstellungen",
+    nav_shift:"Benutzer wechseln",nav_accounts:"Konten",nav_info:"Info",nav_howbot:"Wie der Bot funktioniert",
+    stat_appeals:"Einsprüche",stat_total:"Gesamt",stat_pending:"Ausstehend",stat_awaiting:"Wartet auf Überprüfung",
+    stat_logs:"Protokolle",stat_recorded:"Aufgezeichnet",stat_bot:"Bot",
+    overview_welcome:"Willkommen im SEB Security Kontrollpanel.",
+    overview_desc:"Nutze die Seitenleiste zur Navigation. Deine Zugangsstufe bestimmt die sichtbaren Bereiche.",
+    mod_user_id:"Discord Benutzer-ID",mod_user_id_ph:"z.B. 123456789012345678",
+    mod_duration:"Dauer (Minuten)",mod_duration_ph:"z.B. 60",
+    mod_reason:"Grund",mod_reason_ph:"Grund für diese Aktion",mod_optional:"(optional)",
+    mod_execute:"Aktion ausführen",mod_timeout:"⏱️ Stummschalten",mod_kick:"👢 Kicken",mod_ban:"🔨 Bannen",mod_warn:"⚠️ Verwarnen",
+    mod_apply_timeout:"⏱️ Stummschalten anwenden",mod_kick_user:"👢 Benutzer kicken",mod_ban_user:"🔨 Benutzer bannen",mod_warn_user:"⚠️ Benutzer verwarnen",
+    mod_access_title:"Zugangsstufen-Übersicht",
+    level_mod:"Moderator",level_mod_desc:"Stummschalten, Verwarnen",
+    level_admin:"Admin",level_admin_desc:"Stummschalten, Verwarnen, Kicken, Bannen",
+    level_owner:"Eigentümer / Whitelist",level_owner_desc:"Alle Aktionen",
+    page_logs:"Moderationsprotokolle",logs_empty:"Noch keine Protokolle",
+    appeals_all:"Alle",appeals_pending:"Ausstehend",appeals_approved:"Genehmigt",appeals_denied:"Abgelehnt",
+    appeals_col_user:"Benutzer",appeals_col_type:"Typ",appeals_col_status:"Status",
+    appeals_col_submitted:"Eingereicht",appeals_col_reviewed:"Überprüft von",
+    appeals_approve:"Genehmigen",appeals_deny:"Ablehnen",
+    loading:"Lädt...",no_appeals:"Noch keine Einsprüche",
+    settings_theme:"Panel-Design",settings_color:"Farbe",settings_language:"Sprache",
+    settings_display_language:"Anzeigesprache",settings_change_password:"Passwort ändern",
+    settings_pw_desc:"Nach dem Absenden schickt dir der Bot eine DM auf Discord zur Bestätigung.",
+    settings_new_password:"Neues Passwort",settings_pw_placeholder:"Mindestens 6 Zeichen",
+    settings_confirm_password:"Neues Passwort bestätigen",settings_confirm_placeholder:"Wiederhole das neue Passwort",
+    settings_request_change:"Änderung per DM anfordern",settings_account_info:"Kontoinformationen",
+    settings_username_label:"Benutzername:",settings_access_label:"Zugangsstufe:",settings_discord_label:"Discord-ID:",
+    settings_pw_match:"Passwörter stimmen nicht überein.",settings_pw_short:"Passwort muss mindestens 6 Zeichen haben.",
+    settings_pw_sent:"✅ DM gesendet. Bestätige in Discord zum Anwenden.",
+    shift_desc:"Übertrage dein Panelkonto auf einen anderen Discord-Benutzer.",
+    shift_target:"Ziel Discord Benutzer-ID",shift_target_ph:"z.B. 123456789012345678",shift_btn:"Konto übertragen",
+    accounts_loading:"Konten werden geladen...",accounts_delete:"Löschen",
+    mandatory_title:"Bevor du fortfährst — bitte alles unten lesen.",
+    mandatory_desc:"Als Teammitglied musst du lesen und verstehen, wie der Bot funktioniert. Hake das Kästchen unten ab, wenn du fertig bist.",
+    howbot_intro:"Vollständige Referenz für alles, was der Bot tut.",
+    howbot_auto_title:"🤖 Automatischer Schutz (immer aktiv)",
+    howbot_auto_desc:"Läuft 24/7 ohne Beteiligung des Personals.",
+    howbot_antispam_title:"⚡ Anti-Spam",howbot_massmention_title:"📢 Massen-Erwähnung Erkennung",
+    howbot_linkfilter_title:"🔗 Link-Filter",howbot_profanity_title:"🤬 Schimpfwort-Filter",
+    howbot_botdetect_title:"🤖 Unautorisierter Bot-Erkennung",howbot_dangrole_title:"🛡️ Gefährliche Rollenerstellung",
+    howbot_antinuke_title:"💣 Massen-Kanallöschung (Anti-Nuke)",howbot_webhook_title:"🪝 Webhook-Löschung",
+    howbot_snipe_title:"📝 Nachrichtenlöschungs-Tracking",
+    howbot_cmd_mod_title:"⚡ Manuelle Befehle — Moderation",
+    howbot_cmd_util_title:"🔧 Manuelle Befehle — Hilfsprogramme & Konfiguration",
+    howbot_appeals_title:"📩 Ban-Einspruchssystem",howbot_appeals_desc:"Läuft vollständig über Discord-DMs.",
+    howbot_appeal_start_title:"Wie Einsprüche beginnen",howbot_appeal_server_title:"Server-Ban-Einspruch (12 Fragen)",
+    howbot_appeal_game_title:"Spiel-Ban-Einspruch",howbot_appeal_ai_title:"KI-Erkennung",howbot_appeal_staff_title:"Personalüberprüfung",
+    howbot_panel_title:"🌐 Webpanel",howbot_panel_login_title:"Anmeldung",howbot_panel_access_title:"Zugangsstufen",
+    howbot_panel_mod_title:"Moderation (Web)",howbot_panel_logs_title:"Protokolle",howbot_panel_appeals_title:"Einsprüche (Web)",
+    howbot_panel_settings_title:"Einstellungen",howbot_panel_shift_title:"Benutzer wechseln",howbot_panel_accounts_title:"Konten",
+    howbot_logging_title:"📋 Protokollierung",howbot_log_what_title:"Was protokolliert wird",
+    howbot_log_protect_title:"Schutz des Protokollkanals",howbot_log_storage_title:"Datenspeicherung",
+    howbot_read_check:"Ich habe alle Anleitungen oben gelesen",
+    howbot_read_confirm:"Mit dieser Checkbox bestätigst du, dass du die SEB Security Bot-Anleitung gelesen und verstanden hast.",
+    howbot_read_done:"✅ Bestätigt — du bist bereit!",howbot_proceed:"✅ Zum Panel",
+  },
+  pt: {
+    topbar_subtitle:"Painel de Controle",topbar_logout:"Sair",
+    status_checking:"Verificando...",status_online:"Online",status_offline:"Offline",
+    nav_main:"Principal",nav_overview:"Visão geral",nav_commands:"Comandos",nav_moderation:"Moderação",
+    nav_logs:"Registros",nav_appeals:"Apelações",nav_account:"Conta",nav_settings:"Configurações",
+    nav_shift:"Transferir usuário",nav_accounts:"Contas",nav_info:"Informações",nav_howbot:"Como o bot funciona",
+    stat_appeals:"Apelações",stat_total:"Total",stat_pending:"Pendente",stat_awaiting:"Aguardando revisão",
+    stat_logs:"Registros",stat_recorded:"Registrado",stat_bot:"Bot",
+    overview_welcome:"Bem-vindo ao painel de controle SEB Security.",
+    overview_desc:"Use a barra lateral para navegar. Seu nível de acesso controla quais seções são visíveis.",
+    mod_user_id:"ID do usuário Discord",mod_user_id_ph:"ex. 123456789012345678",
+    mod_duration:"Duração (minutos)",mod_duration_ph:"ex. 60",
+    mod_reason:"Motivo",mod_reason_ph:"Motivo desta ação",mod_optional:"(opcional)",
+    mod_execute:"Executar ação",mod_timeout:"⏱️ Silenciar",mod_kick:"👢 Expulsar",mod_ban:"🔨 Banir",mod_warn:"⚠️ Advertir",
+    mod_apply_timeout:"⏱️ Aplicar silêncio",mod_kick_user:"👢 Expulsar usuário",mod_ban_user:"🔨 Banir usuário",mod_warn_user:"⚠️ Advertir usuário",
+    mod_access_title:"Guia de níveis de acesso",
+    level_mod:"Moderador",level_mod_desc:"Silenciar, Advertir",
+    level_admin:"Admin",level_admin_desc:"Silenciar, Advertir, Expulsar, Banir",
+    level_owner:"Proprietário / Lista branca",level_owner_desc:"Todas as ações",
+    page_logs:"Registros de moderação",logs_empty:"Sem registros ainda",
+    appeals_all:"Todos",appeals_pending:"Pendente",appeals_approved:"Aprovado",appeals_denied:"Negado",
+    appeals_col_user:"Usuário",appeals_col_type:"Tipo",appeals_col_status:"Status",
+    appeals_col_submitted:"Enviado",appeals_col_reviewed:"Revisado por",
+    appeals_approve:"Aprovar",appeals_deny:"Negar",
+    loading:"Carregando...",no_appeals:"Sem apelações ainda",
+    settings_theme:"Tema do painel",settings_color:"Cor",settings_language:"Idioma",
+    settings_display_language:"Idioma de exibição",settings_change_password:"Alterar senha",
+    settings_pw_desc:"Após enviar, o bot te enviará um DM no Discord para confirmar a alteração.",
+    settings_new_password:"Nova senha",settings_pw_placeholder:"Mínimo 6 caracteres",
+    settings_confirm_password:"Confirmar nova senha",settings_confirm_placeholder:"Repita a nova senha",
+    settings_request_change:"Solicitar alteração por DM",settings_account_info:"Informações da conta",
+    settings_username_label:"Nome de usuário:",settings_access_label:"Nível de acesso:",settings_discord_label:"ID Discord:",
+    settings_pw_match:"As senhas não coincidem.",settings_pw_short:"A senha deve ter pelo menos 6 caracteres.",
+    settings_pw_sent:"✅ DM enviado. Confirme no Discord para aplicar.",
+    shift_desc:"Transfira sua conta do painel para outro usuário Discord.",
+    shift_target:"ID do usuário Discord alvo",shift_target_ph:"ex. 123456789012345678",shift_btn:"Transferir conta",
+    accounts_loading:"Carregando contas...",accounts_delete:"Excluir",
+    mandatory_title:"Antes de continuar — leia tudo abaixo.",
+    mandatory_desc:"Como membro da equipe, você deve ler e entender como o bot funciona. Marque a caixa ao final quando terminar.",
+    howbot_intro:"Referência completa de tudo que o bot faz.",
+    howbot_auto_title:"🤖 Proteções automáticas (sempre ativas)",howbot_auto_desc:"Funcionam 24/7 sem intervenção.",
+    howbot_antispam_title:"⚡ Anti-Spam",howbot_massmention_title:"📢 Detecção de menções em massa",
+    howbot_linkfilter_title:"🔗 Filtro de links",howbot_profanity_title:"🤬 Filtro de palavrões",
+    howbot_botdetect_title:"🤖 Detecção de bots não autorizados",howbot_dangrole_title:"🛡️ Criação de cargos perigosos",
+    howbot_antinuke_title:"💣 Exclusão em massa de canais (Anti-Nuke)",howbot_webhook_title:"🪝 Exclusão de webhooks",
+    howbot_snipe_title:"📝 Rastreamento de exclusão de mensagens",
+    howbot_cmd_mod_title:"⚡ Comandos manuais — Moderação",howbot_cmd_util_title:"🔧 Comandos manuais — Utilidade e configuração",
+    howbot_appeals_title:"📩 Sistema de apelação de ban",howbot_appeals_desc:"Funciona inteiramente via DM Discord.",
+    howbot_appeal_start_title:"Como as apelações começam",howbot_appeal_server_title:"Apelação de ban do servidor (12 perguntas)",
+    howbot_appeal_game_title:"Apelação de ban do jogo",howbot_appeal_ai_title:"Detecção de IA",howbot_appeal_staff_title:"Revisão da equipe",
+    howbot_panel_title:"🌐 Painel web",howbot_panel_login_title:"Login",howbot_panel_access_title:"Níveis de acesso",
+    howbot_panel_mod_title:"Moderação (web)",howbot_panel_logs_title:"Registros",howbot_panel_appeals_title:"Apelações (web)",
+    howbot_panel_settings_title:"Configurações",howbot_panel_shift_title:"Transferir usuário",howbot_panel_accounts_title:"Contas",
+    howbot_logging_title:"📋 Registro",howbot_log_what_title:"O que é registrado",
+    howbot_log_protect_title:"Proteção do canal de registro",howbot_log_storage_title:"Armazenamento de dados",
+    howbot_read_check:"Li todos os guias acima",
+    howbot_read_confirm:"Ao marcar esta caixa você confirma que leu e entendeu como o SEB Security funciona.",
+    howbot_read_done:"✅ Reconhecido — você está pronto!",howbot_proceed:"✅ Ir para o painel",
+  },
+  it:{nav_main:"Principale",nav_overview:"Panoramica",nav_commands:"Comandi",nav_moderation:"Moderazione",nav_logs:"Registri",nav_appeals:"Appelli",nav_account:"Account",nav_settings:"Impostazioni",nav_shift:"Trasferisci utente",nav_accounts:"Account",nav_info:"Info",nav_howbot:"Come funziona il bot",topbar_subtitle:"Pannello di controllo",topbar_logout:"Esci",status_checking:"Verifica...",status_online:"Online",status_offline:"Offline",stat_appeals:"Appelli",stat_total:"Totale",stat_pending:"In attesa",stat_awaiting:"In attesa di revisione",stat_logs:"Registri",stat_recorded:"Registrato",stat_bot:"Bot",overview_welcome:"Benvenuto nel pannello di controllo SEB Security.",overview_desc:"Usa la barra laterale per navigare.",mod_user_id:"ID utente Discord",mod_user_id_ph:"es. 123456789012345678",mod_duration:"Durata (minuti)",mod_duration_ph:"es. 60",mod_reason:"Motivo",mod_reason_ph:"Motivo di questa azione",mod_optional:"(opzionale)",mod_execute:"Esegui azione",mod_timeout:"⏱️ Timeout",mod_kick:"👢 Espelli",mod_ban:"🔨 Banna",mod_warn:"⚠️ Avverti",mod_apply_timeout:"⏱️ Applica timeout",mod_kick_user:"👢 Espelli utente",mod_ban_user:"🔨 Banna utente",mod_warn_user:"⚠️ Avverti utente",mod_access_title:"Guida livelli di accesso",level_mod:"Moderatore",level_mod_desc:"Timeout, Avvertimento",level_admin:"Admin",level_admin_desc:"Timeout, Avvertimento, Espulsione, Ban",level_owner:"Proprietario / Whitelist",level_owner_desc:"Tutte le azioni",page_logs:"Registri di moderazione",logs_empty:"Nessun registro",appeals_all:"Tutti",appeals_pending:"In attesa",appeals_approved:"Approvato",appeals_denied:"Negato",appeals_col_user:"Utente",appeals_col_type:"Tipo",appeals_col_status:"Stato",appeals_col_submitted:"Inviato",appeals_col_reviewed:"Recensito da",appeals_approve:"Approva",appeals_deny:"Nega",loading:"Caricamento...",no_appeals:"Nessun appello",settings_theme:"Tema pannello",settings_color:"Colore",settings_language:"Lingua",settings_display_language:"Lingua di visualizzazione",settings_change_password:"Cambia password",settings_pw_desc:"Dopo l'invio, il bot ti invierà un DM su Discord per confermare.",settings_new_password:"Nuova password",settings_pw_placeholder:"Minimo 6 caratteri",settings_confirm_password:"Conferma nuova password",settings_confirm_placeholder:"Ripeti la nuova password",settings_request_change:"Richiedi cambio tramite DM",settings_account_info:"Informazioni account",settings_username_label:"Nome utente:",settings_access_label:"Livello di accesso:",settings_discord_label:"ID Discord:",settings_pw_match:"Le password non corrispondono.",settings_pw_short:"La password deve avere almeno 6 caratteri.",settings_pw_sent:"✅ DM inviato. Conferma su Discord.",shift_desc:"Trasferisci il tuo account pannello a un altro utente Discord.",shift_target:"ID utente Discord target",shift_target_ph:"es. 123456789012345678",shift_btn:"Trasferisci account",accounts_loading:"Caricamento account...",accounts_delete:"Elimina",mandatory_title:"Prima di continuare — leggi tutto qui sotto.",mandatory_desc:"Come membro dello staff, devi leggere e capire come funziona il bot.",howbot_intro:"Riferimento completo di tutto ciò che fa il bot.",howbot_auto_title:"🤖 Protezioni automatiche (sempre attive)",howbot_auto_desc:"Funzionano 24/7.",howbot_antispam_title:"⚡ Anti-Spam",howbot_massmention_title:"📢 Rilevamento menzioni di massa",howbot_linkfilter_title:"🔗 Filtro link",howbot_profanity_title:"🤬 Filtro parolacce",howbot_botdetect_title:"🤖 Rilevamento bot non autorizzati",howbot_dangrole_title:"🛡️ Creazione ruoli pericolosi",howbot_antinuke_title:"💣 Eliminazione canali di massa",howbot_webhook_title:"🪝 Eliminazione webhook",howbot_snipe_title:"📝 Tracciamento eliminazione messaggi",howbot_cmd_mod_title:"⚡ Comandi manuali — Moderazione",howbot_cmd_util_title:"🔧 Comandi manuali — Utilità e configurazione",howbot_appeals_title:"📩 Sistema appelli ban",howbot_appeals_desc:"Funziona interamente via DM Discord.",howbot_appeal_start_title:"Come iniziano gli appelli",howbot_appeal_server_title:"Appello ban server (12 domande)",howbot_appeal_game_title:"Appello ban di gioco",howbot_appeal_ai_title:"Rilevamento IA",howbot_appeal_staff_title:"Revisione dello staff",howbot_panel_title:"🌐 Pannello web",howbot_panel_login_title:"Login",howbot_panel_access_title:"Livelli di accesso",howbot_panel_mod_title:"Moderazione (web)",howbot_panel_logs_title:"Registri",howbot_panel_appeals_title:"Appelli (web)",howbot_panel_settings_title:"Impostazioni",howbot_panel_shift_title:"Trasferisci utente",howbot_panel_accounts_title:"Account",howbot_logging_title:"📋 Registrazione",howbot_log_what_title:"Cosa viene registrato",howbot_log_protect_title:"Protezione canale registro",howbot_log_storage_title:"Archiviazione dati",howbot_read_check:"Ho letto tutte le guide sopra",howbot_read_confirm:"Spuntando questa casella confermi di aver letto e capito come funziona SEB Security.",howbot_read_done:"✅ Confermato — sei pronto!",howbot_proceed:"✅ Vai al pannello"},
+  nl:{nav_main:"Hoofd",nav_overview:"Overzicht",nav_commands:"Opdrachten",nav_moderation:"Moderatie",nav_logs:"Logboeken",nav_appeals:"Bezwaren",nav_account:"Account",nav_settings:"Instellingen",nav_shift:"Gebruiker wisselen",nav_accounts:"Accounts",nav_info:"Info",nav_howbot:"Hoe de bot werkt",topbar_subtitle:"Bedieningspaneel",topbar_logout:"Uitloggen",status_checking:"Controleren...",status_online:"Online",status_offline:"Offline",stat_appeals:"Bezwaren",stat_total:"Totaal",stat_pending:"In behandeling",stat_awaiting:"Wacht op beoordeling",stat_logs:"Logboeken",stat_recorded:"Geregistreerd",stat_bot:"Bot",overview_welcome:"Welkom op het SEB Security bedieningspaneel.",overview_desc:"Gebruik de zijbalk om te navigeren.",mod_user_id:"Discord gebruikers-ID",mod_user_id_ph:"bijv. 123456789012345678",mod_duration:"Duur (minuten)",mod_duration_ph:"bijv. 60",mod_reason:"Reden",mod_reason_ph:"Reden voor deze actie",mod_optional:"(optioneel)",mod_execute:"Actie uitvoeren",mod_timeout:"⏱️ Time-out",mod_kick:"👢 Kicken",mod_ban:"🔨 Bannen",mod_warn:"⚠️ Waarschuwen",mod_apply_timeout:"⏱️ Time-out toepassen",mod_kick_user:"👢 Gebruiker kicken",mod_ban_user:"🔨 Gebruiker bannen",mod_warn_user:"⚠️ Gebruiker waarschuwen",mod_access_title:"Toegangsniveau-overzicht",level_mod:"Moderator",level_mod_desc:"Time-out, Waarschuwing",level_admin:"Admin",level_admin_desc:"Time-out, Waarschuwing, Kicken, Bannen",level_owner:"Eigenaar / Whitelist",level_owner_desc:"Alle acties",page_logs:"Moderatielogboeken",logs_empty:"Nog geen logboeken",appeals_all:"Alle",appeals_pending:"In behandeling",appeals_approved:"Goedgekeurd",appeals_denied:"Afgewezen",appeals_col_user:"Gebruiker",appeals_col_type:"Type",appeals_col_status:"Status",appeals_col_submitted:"Ingediend",appeals_col_reviewed:"Beoordeeld door",appeals_approve:"Goedkeuren",appeals_deny:"Afwijzen",loading:"Laden...",no_appeals:"Nog geen bezwaren",settings_theme:"Paneel thema",settings_color:"Kleur",settings_language:"Taal",settings_display_language:"Weergavetaal",settings_change_password:"Wachtwoord wijzigen",settings_pw_desc:"Na indiening stuurt de bot je een DM op Discord ter bevestiging.",settings_new_password:"Nieuw wachtwoord",settings_pw_placeholder:"Minimaal 6 tekens",settings_confirm_password:"Bevestig nieuw wachtwoord",settings_confirm_placeholder:"Herhaal het nieuwe wachtwoord",settings_request_change:"Wijziging aanvragen via DM",settings_account_info:"Accountinformatie",settings_username_label:"Gebruikersnaam:",settings_access_label:"Toegangsniveau:",settings_discord_label:"Discord-ID:",settings_pw_match:"Wachtwoorden komen niet overeen.",settings_pw_short:"Wachtwoord moet minimaal 6 tekens hebben.",settings_pw_sent:"✅ DM verzonden. Bevestig in Discord.",shift_desc:"Draag je paneelaccount over aan een andere Discord-gebruiker.",shift_target:"Doel Discord gebruikers-ID",shift_target_ph:"bijv. 123456789012345678",shift_btn:"Account overdragen",accounts_loading:"Accounts laden...",accounts_delete:"Verwijderen",mandatory_title:"Voordat je verdergaat — lees alles hieronder.",mandatory_desc:"Als personeelslid moet je lezen en begrijpen hoe de bot werkt.",howbot_intro:"Volledige referentie voor alles wat de bot doet.",howbot_auto_title:"🤖 Automatische beveiliging (altijd actief)",howbot_auto_desc:"Werkt 24/7.",howbot_antispam_title:"⚡ Anti-Spam",howbot_massmention_title:"📢 Massa-vermelding detectie",howbot_linkfilter_title:"🔗 Linkfilter",howbot_profanity_title:"🤬 Scheldwoordfilter",howbot_botdetect_title:"🤖 Ongeautoriseerde bot detectie",howbot_dangrole_title:"🛡️ Gevaarlijke rol aanmaken",howbot_antinuke_title:"💣 Massa kanaalverwijdering",howbot_webhook_title:"🪝 Webhook verwijdering",howbot_snipe_title:"📝 Berichtverwijdering tracking",howbot_cmd_mod_title:"⚡ Handmatige opdrachten — Moderatie",howbot_cmd_util_title:"🔧 Handmatige opdrachten — Hulpprogramma's",howbot_appeals_title:"📩 Ban bezwaarsysteem",howbot_appeals_desc:"Werkt volledig via Discord DM's.",howbot_appeal_start_title:"Hoe bezwaren beginnen",howbot_appeal_server_title:"Server ban bezwaar (12 vragen)",howbot_appeal_game_title:"Spel ban bezwaar",howbot_appeal_ai_title:"AI detectie",howbot_appeal_staff_title:"Personeelsbeoordeling",howbot_panel_title:"🌐 Webpaneel",howbot_panel_login_title:"Inloggen",howbot_panel_access_title:"Toegangsniveaus",howbot_panel_mod_title:"Moderatie (web)",howbot_panel_logs_title:"Logboeken",howbot_panel_appeals_title:"Bezwaren (web)",howbot_panel_settings_title:"Instellingen",howbot_panel_shift_title:"Gebruiker wisselen",howbot_panel_accounts_title:"Accounts",howbot_logging_title:"📋 Registratie",howbot_log_what_title:"Wat wordt geregistreerd",howbot_log_protect_title:"Logkanaalbeveiliging",howbot_log_storage_title:"Gegevensopslag",howbot_read_check:"Ik heb alle bovenstaande handleidingen gelezen",howbot_read_confirm:"Door dit vakje aan te vinken bevestig je dat je hebt gelezen hoe SEB Security werkt.",howbot_read_done:"✅ Bevestigd — je bent klaar!",howbot_proceed:"✅ Ga naar paneel"},
+  pl:{nav_main:"Główne",nav_overview:"Przegląd",nav_commands:"Komendy",nav_moderation:"Moderacja",nav_logs:"Logi",nav_appeals:"Odwołania",nav_account:"Konto",nav_settings:"Ustawienia",nav_shift:"Przenieś użytkownika",nav_accounts:"Konta",nav_info:"Informacje",nav_howbot:"Jak działa bot",topbar_subtitle:"Panel sterowania",topbar_logout:"Wyloguj",status_checking:"Sprawdzanie...",status_online:"Online",status_offline:"Offline",stat_appeals:"Odwołania",stat_total:"Łącznie",stat_pending:"Oczekujące",stat_awaiting:"Czeka na przegląd",stat_logs:"Logi",stat_recorded:"Zarejestrowano",stat_bot:"Bot",overview_welcome:"Witaj w panelu sterowania SEB Security.",overview_desc:"Używaj paska bocznego do nawigacji.",mod_user_id:"ID użytkownika Discord",mod_user_id_ph:"np. 123456789012345678",mod_duration:"Czas trwania (minuty)",mod_duration_ph:"np. 60",mod_reason:"Powód",mod_reason_ph:"Powód tej akcji",mod_optional:"(opcjonalne)",mod_execute:"Wykonaj akcję",mod_timeout:"⏱️ Wyciszenie",mod_kick:"👢 Wyrzucenie",mod_ban:"🔨 Ban",mod_warn:"⚠️ Ostrzeżenie",mod_apply_timeout:"⏱️ Zastosuj wyciszenie",mod_kick_user:"👢 Wyrzuć użytkownika",mod_ban_user:"🔨 Zbanuj użytkownika",mod_warn_user:"⚠️ Ostrzeż użytkownika",mod_access_title:"Przewodnik po poziomach dostępu",level_mod:"Moderator",level_mod_desc:"Wyciszenie, Ostrzeżenie",level_admin:"Admin",level_admin_desc:"Wyciszenie, Ostrzeżenie, Wyrzucenie, Ban",level_owner:"Właściciel / Whitelist",level_owner_desc:"Wszystkie akcje",page_logs:"Logi moderacji",logs_empty:"Brak logów",appeals_all:"Wszystkie",appeals_pending:"Oczekujące",appeals_approved:"Zatwierdzone",appeals_denied:"Odrzucone",appeals_col_user:"Użytkownik",appeals_col_type:"Typ",appeals_col_status:"Status",appeals_col_submitted:"Przesłane",appeals_col_reviewed:"Sprawdzone przez",appeals_approve:"Zatwierdź",appeals_deny:"Odrzuć",loading:"Ładowanie...",no_appeals:"Brak odwołań",settings_theme:"Motyw panelu",settings_color:"Kolor",settings_language:"Język",settings_display_language:"Język wyświetlania",settings_change_password:"Zmień hasło",settings_pw_desc:"Po przesłaniu bot wyśle ci DM na Discord w celu potwierdzenia.",settings_new_password:"Nowe hasło",settings_pw_placeholder:"Minimum 6 znaków",settings_confirm_password:"Potwierdź nowe hasło",settings_confirm_placeholder:"Powtórz nowe hasło",settings_request_change:"Poproś o zmianę przez DM",settings_account_info:"Informacje o koncie",settings_username_label:"Nazwa użytkownika:",settings_access_label:"Poziom dostępu:",settings_discord_label:"ID Discord:",settings_pw_match:"Hasła nie pasują do siebie.",settings_pw_short:"Hasło musi mieć co najmniej 6 znaków.",settings_pw_sent:"✅ DM wysłany. Potwierdź na Discord.",shift_desc:"Przenieś swoje konto panelu na innego użytkownika Discord.",shift_target:"ID docelowego użytkownika Discord",shift_target_ph:"np. 123456789012345678",shift_btn:"Przenieś konto",accounts_loading:"Ładowanie kont...",accounts_delete:"Usuń",mandatory_title:"Przed kontynuowaniem — przeczytaj wszystko poniżej.",mandatory_desc:"Jako członek personelu musisz przeczytać i zrozumieć jak działa bot.",howbot_intro:"Pełna dokumentacja wszystkiego co robi bot.",howbot_auto_title:"🤖 Automatyczna ochrona (zawsze aktywna)",howbot_auto_desc:"Działa 24/7.",howbot_antispam_title:"⚡ Anti-Spam",howbot_massmention_title:"📢 Wykrywanie masowych wzmianek",howbot_linkfilter_title:"🔗 Filtr linków",howbot_profanity_title:"🤬 Filtr wulgaryzmów",howbot_botdetect_title:"🤖 Wykrywanie nieautoryzowanych botów",howbot_dangrole_title:"🛡️ Tworzenie niebezpiecznych ról",howbot_antinuke_title:"💣 Masowe usuwanie kanałów",howbot_webhook_title:"🪝 Usuwanie webhooków",howbot_snipe_title:"📝 Śledzenie usuwania wiadomości",howbot_cmd_mod_title:"⚡ Komendy ręczne — Moderacja",howbot_cmd_util_title:"🔧 Komendy ręczne — Narzędzia",howbot_appeals_title:"📩 System odwołań od bana",howbot_appeals_desc:"Działa w całości przez DM Discord.",howbot_appeal_start_title:"Jak zaczynają się odwołania",howbot_appeal_server_title:"Odwołanie od bana serwera (12 pytań)",howbot_appeal_game_title:"Odwołanie od bana w grze",howbot_appeal_ai_title:"Wykrywanie AI",howbot_appeal_staff_title:"Przegląd przez personel",howbot_panel_title:"🌐 Panel webowy",howbot_panel_login_title:"Logowanie",howbot_panel_access_title:"Poziomy dostępu",howbot_panel_mod_title:"Moderacja (web)",howbot_panel_logs_title:"Logi",howbot_panel_appeals_title:"Odwołania (web)",howbot_panel_settings_title:"Ustawienia",howbot_panel_shift_title:"Przenieś użytkownika",howbot_panel_accounts_title:"Konta",howbot_logging_title:"📋 Logowanie",howbot_log_what_title:"Co jest rejestrowane",howbot_log_protect_title:"Ochrona kanału logów",howbot_log_storage_title:"Przechowywanie danych",howbot_read_check:"Przeczytałem wszystkie powyższe przewodniki",howbot_read_confirm:"Zaznaczając to pole potwierdzasz, że przeczytałeś i zrozumiałeś jak działa SEB Security.",howbot_read_done:"✅ Potwierdzone — jesteś gotowy!",howbot_proceed:"✅ Przejdź do panelu"},
+  ru:{nav_main:"Главное",nav_overview:"Обзор",nav_commands:"Команды",nav_moderation:"Модерация",nav_logs:"Журналы",nav_appeals:"Апелляции",nav_account:"Аккаунт",nav_settings:"Настройки",nav_shift:"Сменить пользователя",nav_accounts:"Аккаунты",nav_info:"Информация",nav_howbot:"Как работает бот",topbar_subtitle:"Панель управления",topbar_logout:"Выйти",status_checking:"Проверка...",status_online:"Онлайн",status_offline:"Офлайн",stat_appeals:"Апелляции",stat_total:"Всего",stat_pending:"Ожидает",stat_awaiting:"Ожидает проверки",stat_logs:"Журналы",stat_recorded:"Записано",stat_bot:"Бот",overview_welcome:"Добро пожаловать в панель управления SEB Security.",overview_desc:"Используйте боковую панель для навигации.",mod_user_id:"ID пользователя Discord",mod_user_id_ph:"напр. 123456789012345678",mod_duration:"Продолжительность (минуты)",mod_duration_ph:"напр. 60",mod_reason:"Причина",mod_reason_ph:"Причина этого действия",mod_optional:"(необязательно)",mod_execute:"Выполнить действие",mod_timeout:"⏱️ Мут",mod_kick:"👢 Кик",mod_ban:"🔨 Бан",mod_warn:"⚠️ Предупреждение",mod_apply_timeout:"⏱️ Применить мут",mod_kick_user:"👢 Кикнуть пользователя",mod_ban_user:"🔨 Забанить пользователя",mod_warn_user:"⚠️ Предупредить пользователя",mod_access_title:"Руководство по уровням доступа",level_mod:"Модератор",level_mod_desc:"Мут, Предупреждение",level_admin:"Администратор",level_admin_desc:"Мут, Предупреждение, Кик, Бан",level_owner:"Владелец / Белый список",level_owner_desc:"Все действия",page_logs:"Журналы модерации",logs_empty:"Журналов пока нет",appeals_all:"Все",appeals_pending:"Ожидает",appeals_approved:"Одобрено",appeals_denied:"Отклонено",appeals_col_user:"Пользователь",appeals_col_type:"Тип",appeals_col_status:"Статус",appeals_col_submitted:"Подано",appeals_col_reviewed:"Проверено",appeals_approve:"Одобрить",appeals_deny:"Отклонить",loading:"Загрузка...",no_appeals:"Апелляций пока нет",settings_theme:"Тема панели",settings_color:"Цвет",settings_language:"Язык",settings_display_language:"Язык отображения",settings_change_password:"Сменить пароль",settings_pw_desc:"После отправки бот пришлёт вам ЛС на Discord для подтверждения.",settings_new_password:"Новый пароль",settings_pw_placeholder:"Минимум 6 символов",settings_confirm_password:"Подтвердите новый пароль",settings_confirm_placeholder:"Повторите новый пароль",settings_request_change:"Запросить смену через ЛС",settings_account_info:"Информация об аккаунте",settings_username_label:"Имя пользователя:",settings_access_label:"Уровень доступа:",settings_discord_label:"ID Discord:",settings_pw_match:"Пароли не совпадают.",settings_pw_short:"Пароль должен быть не менее 6 символов.",settings_pw_sent:"✅ ЛС отправлено. Подтвердите в Discord.",shift_desc:"Перенесите свой аккаунт панели на другого пользователя Discord.",shift_target:"ID целевого пользователя Discord",shift_target_ph:"напр. 123456789012345678",shift_btn:"Перенести аккаунт",accounts_loading:"Загрузка аккаунтов...",accounts_delete:"Удалить",mandatory_title:"Перед продолжением — прочитайте всё ниже.",mandatory_desc:"Как сотрудник, вы обязаны прочитать и понять, как работает бот.",howbot_intro:"Полная справка по всему, что делает бот.",howbot_auto_title:"🤖 Автоматическая защита (всегда активна)",howbot_auto_desc:"Работает 24/7.",howbot_antispam_title:"⚡ Анти-спам",howbot_massmention_title:"📢 Обнаружение массовых упоминаний",howbot_linkfilter_title:"🔗 Фильтр ссылок",howbot_profanity_title:"🤬 Фильтр нецензурной лексики",howbot_botdetect_title:"🤖 Обнаружение неавторизованных ботов",howbot_dangrole_title:"🛡️ Создание опасных ролей",howbot_antinuke_title:"💣 Массовое удаление каналов",howbot_webhook_title:"🪝 Удаление вебхуков",howbot_snipe_title:"📝 Отслеживание удалённых сообщений",howbot_cmd_mod_title:"⚡ Ручные команды — Модерация",howbot_cmd_util_title:"🔧 Ручные команды — Утилиты",howbot_appeals_title:"📩 Система апелляций банов",howbot_appeals_desc:"Работает полностью через ЛС Discord.",howbot_appeal_start_title:"Как начинаются апелляции",howbot_appeal_server_title:"Апелляция бана сервера (12 вопросов)",howbot_appeal_game_title:"Апелляция игрового бана",howbot_appeal_ai_title:"Обнаружение ИИ",howbot_appeal_staff_title:"Проверка персоналом",howbot_panel_title:"🌐 Веб-панель",howbot_panel_login_title:"Вход",howbot_panel_access_title:"Уровни доступа",howbot_panel_mod_title:"Модерация (веб)",howbot_panel_logs_title:"Журналы",howbot_panel_appeals_title:"Апелляции (веб)",howbot_panel_settings_title:"Настройки",howbot_panel_shift_title:"Сменить пользователя",howbot_panel_accounts_title:"Аккаунты",howbot_logging_title:"📋 Логирование",howbot_log_what_title:"Что записывается",howbot_log_protect_title:"Защита канала журналов",howbot_log_storage_title:"Хранение данных",howbot_read_check:"Я прочитал все руководства выше",howbot_read_confirm:"Отмечая это поле, вы подтверждаете, что прочитали и поняли, как работает SEB Security.",howbot_read_done:"✅ Подтверждено — вы готовы!",howbot_proceed:"✅ Перейти к панели"},
+  tr:{nav_main:"Ana",nav_overview:"Genel Bakış",nav_commands:"Komutlar",nav_moderation:"Moderasyon",nav_logs:"Kayıtlar",nav_appeals:"İtirazlar",nav_account:"Hesap",nav_settings:"Ayarlar",nav_shift:"Kullanıcı Değiştir",nav_accounts:"Hesaplar",nav_info:"Bilgi",nav_howbot:"Bot Nasıl Çalışır",topbar_subtitle:"Kontrol Paneli",topbar_logout:"Çıkış",status_checking:"Kontrol ediliyor...",status_online:"Çevrimiçi",status_offline:"Çevrimdışı",stat_appeals:"İtirazlar",stat_total:"Toplam",stat_pending:"Bekliyor",stat_awaiting:"İnceleme bekliyor",stat_logs:"Kayıtlar",stat_recorded:"Kaydedildi",stat_bot:"Bot",overview_welcome:"SEB Security kontrol paneline hoş geldiniz.",overview_desc:"Gezinmek için kenar çubuğunu kullanın.",mod_user_id:"Discord Kullanıcı ID",mod_user_id_ph:"örn. 123456789012345678",mod_duration:"Süre (dakika)",mod_duration_ph:"örn. 60",mod_reason:"Neden",mod_reason_ph:"Bu eylemin nedeni",mod_optional:"(isteğe bağlı)",mod_execute:"Eylemi Gerçekleştir",mod_timeout:"⏱️ Sustur",mod_kick:"👢 At",mod_ban:"🔨 Banla",mod_warn:"⚠️ Uyar",mod_apply_timeout:"⏱️ Susturma uygula",mod_kick_user:"👢 Kullanıcıyı at",mod_ban_user:"🔨 Kullanıcıyı banla",mod_warn_user:"⚠️ Kullanıcıyı uyar",mod_access_title:"Erişim Seviyesi Rehberi",level_mod:"Moderatör",level_mod_desc:"Susturma, Uyarı",level_admin:"Admin",level_admin_desc:"Susturma, Uyarı, Atma, Banlama",level_owner:"Sahip / Beyaz liste",level_owner_desc:"Tüm eylemler",page_logs:"Moderasyon Kayıtları",logs_empty:"Henüz kayıt yok",appeals_all:"Tümü",appeals_pending:"Bekliyor",appeals_approved:"Onaylandı",appeals_denied:"Reddedildi",appeals_col_user:"Kullanıcı",appeals_col_type:"Tür",appeals_col_status:"Durum",appeals_col_submitted:"Gönderildi",appeals_col_reviewed:"İncelendi",appeals_approve:"Onayla",appeals_deny:"Reddet",loading:"Yükleniyor...",no_appeals:"Henüz itiraz yok",settings_theme:"Panel Teması",settings_color:"Renk",settings_language:"Dil",settings_display_language:"Görüntüleme Dili",settings_change_password:"Şifre Değiştir",settings_pw_desc:"Gönderdikten sonra bot size Discord'da onay için DM gönderecektir.",settings_new_password:"Yeni Şifre",settings_pw_placeholder:"En az 6 karakter",settings_confirm_password:"Yeni Şifreyi Onayla",settings_confirm_placeholder:"Yeni şifreyi tekrarlayın",settings_request_change:"DM ile Değişiklik İste",settings_account_info:"Hesap Bilgileri",settings_username_label:"Kullanıcı adı:",settings_access_label:"Erişim seviyesi:",settings_discord_label:"Discord ID:",settings_pw_match:"Şifreler eşleşmiyor.",settings_pw_short:"Şifre en az 6 karakter olmalıdır.",settings_pw_sent:"✅ DM gönderildi. Discord'da onaylayın.",shift_desc:"Panel hesabınızı başka bir Discord kullanıcısına aktarın.",shift_target:"Hedef Discord Kullanıcı ID",shift_target_ph:"örn. 123456789012345678",shift_btn:"Hesabı Aktar",accounts_loading:"Hesaplar yükleniyor...",accounts_delete:"Sil",mandatory_title:"Devam etmeden önce — aşağıdaki her şeyi okuyun.",mandatory_desc:"Personel üyesi olarak botun nasıl çalıştığını okumanız ve anlamanız gerekmektedir.",howbot_intro:"Botun yaptığı her şey için eksiksiz referans.",howbot_auto_title:"🤖 Otomatik Korumalar (Her Zaman Aktif)",howbot_auto_desc:"7/24 personel müdahalesi olmadan çalışır.",howbot_antispam_title:"⚡ Anti-Spam",howbot_massmention_title:"📢 Toplu Bahsetme Tespiti",howbot_linkfilter_title:"🔗 Link Filtresi",howbot_profanity_title:"🤬 Küfür Filtresi",howbot_botdetect_title:"🤖 Yetkisiz Bot Tespiti",howbot_dangrole_title:"🛡️ Tehlikeli Rol Oluşturma",howbot_antinuke_title:"💣 Toplu Kanal Silme (Anti-Nuke)",howbot_webhook_title:"🪝 Webhook Silme",howbot_snipe_title:"📝 Mesaj Silme Takibi",howbot_cmd_mod_title:"⚡ Manuel Komutlar — Moderasyon",howbot_cmd_util_title:"🔧 Manuel Komutlar — Yardımcı Programlar",howbot_appeals_title:"📩 Ban İtiraz Sistemi",howbot_appeals_desc:"Tamamen Discord DM'leri üzerinden çalışır.",howbot_appeal_start_title:"İtirazlar Nasıl Başlar",howbot_appeal_server_title:"Sunucu Ban İtirazı (12 Soru)",howbot_appeal_game_title:"Oyun Ban İtirazı",howbot_appeal_ai_title:"AI Tespiti",howbot_appeal_staff_title:"Personel İncelemesi",howbot_panel_title:"🌐 Web Paneli",howbot_panel_login_title:"Giriş",howbot_panel_access_title:"Erişim Seviyeleri",howbot_panel_mod_title:"Moderasyon (web)",howbot_panel_logs_title:"Kayıtlar",howbot_panel_appeals_title:"İtirazlar (web)",howbot_panel_settings_title:"Ayarlar",howbot_panel_shift_title:"Kullanıcı Değiştir",howbot_panel_accounts_title:"Hesaplar",howbot_logging_title:"📋 Günlükleme",howbot_log_what_title:"Ne Kaydedilir",howbot_log_protect_title:"Log Kanalı Koruması",howbot_log_storage_title:"Veri Depolama",howbot_read_check:"Yukarıdaki tüm kılavuzları okudum",howbot_read_confirm:"Bu kutuyu işaretleyerek SEB Security'nin nasıl çalıştığını okuduğunuzu ve anladığınızı onaylıyorsunuz.",howbot_read_done:"✅ Onaylandı — hazırsınız!",howbot_proceed:"✅ Panele Git"},
+  ar:{nav_main:"الرئيسية",nav_overview:"نظرة عامة",nav_commands:"الأوامر",nav_moderation:"الإشراف",nav_logs:"السجلات",nav_appeals:"الاستئنافات",nav_account:"الحساب",nav_settings:"الإعدادات",nav_shift:"نقل المستخدم",nav_accounts:"الحسابات",nav_info:"معلومات",nav_howbot:"كيف يعمل البوت",topbar_subtitle:"لوحة التحكم",topbar_logout:"تسجيل الخروج",status_checking:"جارٍ التحقق...",status_online:"متصل",status_offline:"غير متصل",stat_appeals:"الاستئنافات",stat_total:"الإجمالي",stat_pending:"قيد الانتظار",stat_awaiting:"في انتظار المراجعة",stat_logs:"السجلات",stat_recorded:"مسجل",stat_bot:"البوت",overview_welcome:"مرحبًا بك في لوحة تحكم SEB Security.",overview_desc:"استخدم الشريط الجانبي للتنقل.",mod_user_id:"معرّف مستخدم Discord",mod_user_id_ph:"مثال: 123456789012345678",mod_duration:"المدة (دقائق)",mod_duration_ph:"مثال: 60",mod_reason:"السبب",mod_reason_ph:"سبب هذا الإجراء",mod_optional:"(اختياري)",mod_execute:"تنفيذ الإجراء",mod_timeout:"⏱️ تعطيل مؤقت",mod_kick:"👢 طرد",mod_ban:"🔨 حظر",mod_warn:"⚠️ تحذير",mod_apply_timeout:"⏱️ تطبيق التعطيل",mod_kick_user:"👢 طرد المستخدم",mod_ban_user:"🔨 حظر المستخدم",mod_warn_user:"⚠️ تحذير المستخدم",mod_access_title:"دليل مستويات الوصول",level_mod:"مشرف",level_mod_desc:"تعطيل مؤقت، تحذير",level_admin:"مدير",level_admin_desc:"تعطيل، تحذير، طرد، حظر",level_owner:"المالك / القائمة البيضاء",level_owner_desc:"جميع الإجراءات",page_logs:"سجلات الإشراف",logs_empty:"لا سجلات بعد",appeals_all:"الكل",appeals_pending:"قيد الانتظار",appeals_approved:"مقبول",appeals_denied:"مرفوض",appeals_col_user:"المستخدم",appeals_col_type:"النوع",appeals_col_status:"الحالة",appeals_col_submitted:"تم التقديم",appeals_col_reviewed:"تمت المراجعة بواسطة",appeals_approve:"قبول",appeals_deny:"رفض",loading:"جارٍ التحميل...",no_appeals:"لا استئنافات بعد",settings_theme:"سمة اللوحة",settings_color:"اللون",settings_language:"اللغة",settings_display_language:"لغة العرض",settings_change_password:"تغيير كلمة المرور",settings_pw_desc:"بعد الإرسال، سيرسل البوت رسالة خاصة على Discord للتأكيد.",settings_new_password:"كلمة المرور الجديدة",settings_pw_placeholder:"6 أحرف على الأقل",settings_confirm_password:"تأكيد كلمة المرور الجديدة",settings_confirm_placeholder:"أعد إدخال كلمة المرور الجديدة",settings_request_change:"طلب التغيير عبر رسالة خاصة",settings_account_info:"معلومات الحساب",settings_username_label:"اسم المستخدم:",settings_access_label:"مستوى الوصول:",settings_discord_label:"معرّف Discord:",settings_pw_match:"كلمتا المرور غير متطابقتين.",settings_pw_short:"يجب أن تتكون كلمة المرور من 6 أحرف على الأقل.",settings_pw_sent:"✅ تم إرسال الرسالة الخاصة. أكّد على Discord.",shift_desc:"انقل حساب لوحتك إلى مستخدم Discord آخر.",shift_target:"معرّف مستخدم Discord المستهدف",shift_target_ph:"مثال: 123456789012345678",shift_btn:"نقل الحساب",accounts_loading:"جارٍ تحميل الحسابات...",accounts_delete:"حذف",mandatory_title:"قبل المتابعة — يرجى قراءة كل شيء أدناه.",mandatory_desc:"بصفتك عضوًا في الفريق، يجب عليك قراءة وفهم كيفية عمل البوت.",howbot_intro:"مرجع كامل لكل ما يفعله البوت.",howbot_auto_title:"🤖 الحمايات التلقائية (تعمل دائمًا)",howbot_auto_desc:"تعمل على مدار الساعة.",howbot_antispam_title:"⚡ مكافحة السبام",howbot_massmention_title:"📢 كشف الإشارات الجماعية",howbot_linkfilter_title:"🔗 فلتر الروابط",howbot_profanity_title:"🤬 فلتر الألفاظ النابية",howbot_botdetect_title:"🤖 كشف البوتات غير المصرح بها",howbot_dangrole_title:"🛡️ إنشاء أدوار خطيرة",howbot_antinuke_title:"💣 حذف القنوات الجماعي",howbot_webhook_title:"🪝 حذف الـ Webhooks",howbot_snipe_title:"📝 تتبع حذف الرسائل",howbot_cmd_mod_title:"⚡ الأوامر اليدوية — الإشراف",howbot_cmd_util_title:"🔧 الأوامر اليدوية — الأدوات",howbot_appeals_title:"📩 نظام استئناف الحظر",howbot_appeals_desc:"يعمل بالكامل عبر رسائل Discord الخاصة.",howbot_appeal_start_title:"كيف تبدأ الاستئنافات",howbot_appeal_server_title:"استئناف حظر الخادم (12 سؤال)",howbot_appeal_game_title:"استئناف الحظر داخل اللعبة",howbot_appeal_ai_title:"كشف الذكاء الاصطناعي",howbot_appeal_staff_title:"مراجعة الفريق",howbot_panel_title:"🌐 لوحة الويب",howbot_panel_login_title:"تسجيل الدخول",howbot_panel_access_title:"مستويات الوصول",howbot_panel_mod_title:"الإشراف (ويب)",howbot_panel_logs_title:"السجلات",howbot_panel_appeals_title:"الاستئنافات (ويب)",howbot_panel_settings_title:"الإعدادات",howbot_panel_shift_title:"نقل المستخدم",howbot_panel_accounts_title:"الحسابات",howbot_logging_title:"📋 التسجيل",howbot_log_what_title:"ما الذي يُسجَّل",howbot_log_protect_title:"حماية قناة السجل",howbot_log_storage_title:"تخزين البيانات",howbot_read_check:"لقد قرأت جميع الأدلة أعلاه",howbot_read_confirm:"بتحديد هذا المربع، تؤكد أنك قرأت وفهمت كيفية عمل SEB Security.",howbot_read_done:"✅ تم التأكيد — أنت جاهز!",howbot_proceed:"✅ الانتقال إلى اللوحة"},
+  zh:{nav_main:"主菜单",nav_overview:"概览",nav_commands:"命令",nav_moderation:"审核",nav_logs:"日志",nav_appeals:"申诉",nav_account:"账号",nav_settings:"设置",nav_shift:"转移用户",nav_accounts:"所有账号",nav_info:"信息",nav_howbot:"机器人说明",topbar_subtitle:"控制面板",topbar_logout:"退出登录",status_checking:"检查中...",status_online:"在线",status_offline:"离线",stat_appeals:"申诉",stat_total:"总计",stat_pending:"待处理",stat_awaiting:"等待审核",stat_logs:"日志",stat_recorded:"已记录",stat_bot:"机器人",overview_welcome:"欢迎来到 SEB Security 控制面板。",overview_desc:"使用侧边栏进行导航。您的访问级别决定可见的部分。",mod_user_id:"Discord 用户 ID",mod_user_id_ph:"例如 123456789012345678",mod_duration:"时长（分钟）",mod_duration_ph:"例如 60",mod_reason:"原因",mod_reason_ph:"此操作的原因",mod_optional:"（可选）",mod_execute:"执行操作",mod_timeout:"⏱️ 禁言",mod_kick:"👢 踢出",mod_ban:"🔨 封禁",mod_warn:"⚠️ 警告",mod_apply_timeout:"⏱️ 应用禁言",mod_kick_user:"👢 踢出用户",mod_ban_user:"🔨 封禁用户",mod_warn_user:"⚠️ 警告用户",mod_access_title:"访问级别指南",level_mod:"版主",level_mod_desc:"禁言，警告",level_admin:"管理员",level_admin_desc:"禁言，警告，踢出，封禁",level_owner:"所有者 / 白名单",level_owner_desc:"所有操作",page_logs:"审核日志",logs_empty:"暂无日志",appeals_all:"全部",appeals_pending:"待处理",appeals_approved:"已批准",appeals_denied:"已拒绝",appeals_col_user:"用户",appeals_col_type:"类型",appeals_col_status:"状态",appeals_col_submitted:"提交时间",appeals_col_reviewed:"审核人",appeals_approve:"批准",appeals_deny:"拒绝",loading:"加载中...",no_appeals:"暂无申诉",settings_theme:"面板主题",settings_color:"颜色",settings_language:"语言",settings_display_language:"显示语言",settings_change_password:"修改密码",settings_pw_desc:"提交后，机器人将在 Discord 上给您发私信确认。",settings_new_password:"新密码",settings_pw_placeholder:"至少6个字符",settings_confirm_password:"确认新密码",settings_confirm_placeholder:"重复新密码",settings_request_change:"通过私信请求更改",settings_account_info:"账号信息",settings_username_label:"用户名：",settings_access_label:"访问级别：",settings_discord_label:"Discord ID：",settings_pw_match:"密码不匹配。",settings_pw_short:"密码至少需要6个字符。",settings_pw_sent:"✅ 私信已发送。在 Discord 确认以应用。",shift_desc:"将您的面板账号转移给另一个 Discord 用户。",shift_target:"目标 Discord 用户 ID",shift_target_ph:"例如 123456789012345678",shift_btn:"转移账号",accounts_loading:"加载账号中...",accounts_delete:"删除",mandatory_title:"继续之前 — 请阅读以下所有内容。",mandatory_desc:"作为工作人员，您必须阅读并了解机器人的运作方式。完成后勾选底部的复选框。",howbot_intro:"机器人所有功能的完整参考。",howbot_auto_title:"🤖 自动保护（始终运行）",howbot_auto_desc:"全天候运行，无需人员干预。",howbot_antispam_title:"⚡ 反垃圾信息",howbot_massmention_title:"📢 大规模提及检测",howbot_linkfilter_title:"🔗 链接过滤器",howbot_profanity_title:"🤬 不雅词汇过滤器",howbot_botdetect_title:"🤖 未授权机器人检测",howbot_dangrole_title:"🛡️ 危险身份组创建",howbot_antinuke_title:"💣 大规模频道删除（反破坏）",howbot_webhook_title:"🪝 Webhook 删除",howbot_snipe_title:"📝 消息删除追踪",howbot_cmd_mod_title:"⚡ 手动命令 — 审核",howbot_cmd_util_title:"🔧 手动命令 — 实用工具和配置",howbot_appeals_title:"📩 封禁申诉系统",howbot_appeals_desc:"完全通过 Discord 私信运行。",howbot_appeal_start_title:"申诉如何开始",howbot_appeal_server_title:"服务器封禁申诉（12个问题）",howbot_appeal_game_title:"游戏封禁申诉",howbot_appeal_ai_title:"AI 检测",howbot_appeal_staff_title:"工作人员审核",howbot_panel_title:"🌐 网页面板",howbot_panel_login_title:"登录",howbot_panel_access_title:"访问级别",howbot_panel_mod_title:"审核（网页）",howbot_panel_logs_title:"日志",howbot_panel_appeals_title:"申诉（网页）",howbot_panel_settings_title:"设置",howbot_panel_shift_title:"转移用户",howbot_panel_accounts_title:"账号",howbot_logging_title:"📋 日志记录",howbot_log_what_title:"记录什么",howbot_log_protect_title:"日志频道保护",howbot_log_storage_title:"数据存储",howbot_read_check:"我已阅读以上所有指南",howbot_read_confirm:"勾选此框表示您已阅读并了解 SEB Security 机器人的工作方式。",howbot_read_done:"✅ 已确认 — 您已准备好！",howbot_proceed:"✅ 进入面板"},
+  ja:{nav_main:"メイン",nav_overview:"概要",nav_commands:"コマンド",nav_moderation:"モデレーション",nav_logs:"ログ",nav_appeals:"異議申し立て",nav_account:"アカウント",nav_settings:"設定",nav_shift:"ユーザー移行",nav_accounts:"アカウント一覧",nav_info:"情報",nav_howbot:"ボットの使い方",topbar_subtitle:"コントロールパネル",topbar_logout:"ログアウト",status_checking:"確認中...",status_online:"オンライン",status_offline:"オフライン",stat_appeals:"異議申し立て",stat_total:"合計",stat_pending:"保留中",stat_awaiting:"審査待ち",stat_logs:"ログ",stat_recorded:"記録済み",stat_bot:"ボット",overview_welcome:"SEB Security コントロールパネルへようこそ。",overview_desc:"サイドバーを使ってナビゲートしてください。",mod_user_id:"Discord ユーザーID",mod_user_id_ph:"例: 123456789012345678",mod_duration:"時間（分）",mod_duration_ph:"例: 60",mod_reason:"理由",mod_reason_ph:"このアクションの理由",mod_optional:"（任意）",mod_execute:"アクションを実行",mod_timeout:"⏱️ タイムアウト",mod_kick:"👢 キック",mod_ban:"🔨 BAN",mod_warn:"⚠️ 警告",mod_apply_timeout:"⏱️ タイムアウトを適用",mod_kick_user:"👢 ユーザーをキック",mod_ban_user:"🔨 ユーザーをBAN",mod_warn_user:"⚠️ ユーザーに警告",mod_access_title:"アクセスレベルガイド",level_mod:"モデレーター",level_mod_desc:"タイムアウト、警告",level_admin:"管理者",level_admin_desc:"タイムアウト、警告、キック、BAN",level_owner:"オーナー / ホワイトリスト",level_owner_desc:"全アクション",page_logs:"モデレーションログ",logs_empty:"ログはまだありません",appeals_all:"全て",appeals_pending:"保留中",appeals_approved:"承認済み",appeals_denied:"却下済み",appeals_col_user:"ユーザー",appeals_col_type:"タイプ",appeals_col_status:"ステータス",appeals_col_submitted:"提出日時",appeals_col_reviewed:"審査者",appeals_approve:"承認",appeals_deny:"却下",loading:"読み込み中...",no_appeals:"異議申し立てはまだありません",settings_theme:"パネルテーマ",settings_color:"カラー",settings_language:"言語",settings_display_language:"表示言語",settings_change_password:"パスワード変更",settings_pw_desc:"送信後、ボットがDiscordでDMを送信して変更を確認します。",settings_new_password:"新しいパスワード",settings_pw_placeholder:"6文字以上",settings_confirm_password:"新しいパスワードを確認",settings_confirm_placeholder:"新しいパスワードを繰り返す",settings_request_change:"DMで変更をリクエスト",settings_account_info:"アカウント情報",settings_username_label:"ユーザー名：",settings_access_label:"アクセスレベル：",settings_discord_label:"Discord ID：",settings_pw_match:"パスワードが一致しません。",settings_pw_short:"パスワードは6文字以上必要です。",settings_pw_sent:"✅ DM送信済み。Discordで確認してください。",shift_desc:"パネルアカウントを別のDiscordユーザーに移行します。",shift_target:"対象 Discord ユーザーID",shift_target_ph:"例: 123456789012345678",shift_btn:"アカウントを移行",accounts_loading:"アカウントを読み込み中...",accounts_delete:"削除",mandatory_title:"続行する前に — 以下をすべて読んでください。",mandatory_desc:"スタッフメンバーとして、ボットの動作を読んで理解する必要があります。",howbot_intro:"ボットが行うすべての完全なリファレンス。",howbot_auto_title:"🤖 自動保護（常時動作）",howbot_auto_desc:"24時間365日、スタッフの介入なしに動作します。",howbot_antispam_title:"⚡ アンチスパム",howbot_massmention_title:"📢 大量メンション検出",howbot_linkfilter_title:"🔗 リンクフィルター",howbot_profanity_title:"🤬 不適切言語フィルター",howbot_botdetect_title:"🤖 未承認ボット検出",howbot_dangrole_title:"🛡️ 危険なロール作成",howbot_antinuke_title:"💣 大量チャンネル削除（アンチNuke）",howbot_webhook_title:"🪝 Webhook削除",howbot_snipe_title:"📝 メッセージ削除トラッキング",howbot_cmd_mod_title:"⚡ 手動コマンド — モデレーション",howbot_cmd_util_title:"🔧 手動コマンド — ユーティリティ",howbot_appeals_title:"📩 BANアピールシステム",howbot_appeals_desc:"完全にDiscord DMで動作します。",howbot_appeal_start_title:"アピールの開始方法",howbot_appeal_server_title:"サーバーBANアピール（12問）",howbot_appeal_game_title:"ゲームBANアピール",howbot_appeal_ai_title:"AI検出",howbot_appeal_staff_title:"スタッフレビュー",howbot_panel_title:"🌐 Webパネル",howbot_panel_login_title:"ログイン",howbot_panel_access_title:"アクセスレベル",howbot_panel_mod_title:"モデレーション（Web）",howbot_panel_logs_title:"ログ",howbot_panel_appeals_title:"アピール（Web）",howbot_panel_settings_title:"設定",howbot_panel_shift_title:"ユーザー移行",howbot_panel_accounts_title:"アカウント",howbot_logging_title:"📋 ロギング",howbot_log_what_title:"記録されるもの",howbot_log_protect_title:"ログチャンネル保護",howbot_log_storage_title:"データストレージ",howbot_read_check:"上記のすべてのガイドを読みました",howbot_read_confirm:"このチェックボックスをオンにすることで、SEB Securityの仕組みを読んで理解したことを確認します。",howbot_read_done:"✅ 確認済み — 準備完了！",howbot_proceed:"✅ パネルへ進む"},
+  ko:{nav_main:"메인",nav_overview:"개요",nav_commands:"명령어",nav_moderation:"조정",nav_logs:"로그",nav_appeals:"이의 신청",nav_account:"계정",nav_settings:"설정",nav_shift:"사용자 이전",nav_accounts:"계정 목록",nav_info:"정보",nav_howbot:"봇 사용법",topbar_subtitle:"제어판",topbar_logout:"로그아웃",status_checking:"확인 중...",status_online:"온라인",status_offline:"오프라인",stat_appeals:"이의 신청",stat_total:"총계",stat_pending:"대기 중",stat_awaiting:"검토 대기",stat_logs:"로그",stat_recorded:"기록됨",stat_bot:"봇",overview_welcome:"SEB Security 제어판에 오신 것을 환영합니다.",overview_desc:"사이드바를 사용하여 탐색하세요.",mod_user_id:"Discord 사용자 ID",mod_user_id_ph:"예: 123456789012345678",mod_duration:"기간 (분)",mod_duration_ph:"예: 60",mod_reason:"이유",mod_reason_ph:"이 작업의 이유",mod_optional:"(선택사항)",mod_execute:"작업 실행",mod_timeout:"⏱️ 타임아웃",mod_kick:"👢 강퇴",mod_ban:"🔨 차단",mod_warn:"⚠️ 경고",mod_apply_timeout:"⏱️ 타임아웃 적용",mod_kick_user:"👢 사용자 강퇴",mod_ban_user:"🔨 사용자 차단",mod_warn_user:"⚠️ 사용자 경고",mod_access_title:"접근 레벨 가이드",level_mod:"모더레이터",level_mod_desc:"타임아웃, 경고",level_admin:"관리자",level_admin_desc:"타임아웃, 경고, 강퇴, 차단",level_owner:"소유자 / 화이트리스트",level_owner_desc:"모든 작업",page_logs:"조정 로그",logs_empty:"로그 없음",appeals_all:"전체",appeals_pending:"대기 중",appeals_approved:"승인됨",appeals_denied:"거부됨",appeals_col_user:"사용자",appeals_col_type:"유형",appeals_col_status:"상태",appeals_col_submitted:"제출됨",appeals_col_reviewed:"검토자",appeals_approve:"승인",appeals_deny:"거부",loading:"로딩 중...",no_appeals:"이의 신청 없음",settings_theme:"패널 테마",settings_color:"색상",settings_language:"언어",settings_display_language:"표시 언어",settings_change_password:"비밀번호 변경",settings_pw_desc:"제출 후 봇이 Discord에서 확인 DM을 보냅니다.",settings_new_password:"새 비밀번호",settings_pw_placeholder:"최소 6자",settings_confirm_password:"새 비밀번호 확인",settings_confirm_placeholder:"새 비밀번호 반복",settings_request_change:"DM으로 변경 요청",settings_account_info:"계정 정보",settings_username_label:"사용자 이름:",settings_access_label:"접근 레벨:",settings_discord_label:"Discord ID:",settings_pw_match:"비밀번호가 일치하지 않습니다.",settings_pw_short:"비밀번호는 최소 6자여야 합니다.",settings_pw_sent:"✅ DM 전송됨. Discord에서 확인하세요.",shift_desc:"패널 계정을 다른 Discord 사용자에게 이전합니다.",shift_target:"대상 Discord 사용자 ID",shift_target_ph:"예: 123456789012345678",shift_btn:"계정 이전",accounts_loading:"계정 로딩 중...",accounts_delete:"삭제",mandatory_title:"계속하기 전에 — 아래의 모든 내용을 읽어주세요.",mandatory_desc:"스태프 멤버로서 봇의 작동 방식을 읽고 이해해야 합니다.",howbot_intro:"봇이 하는 모든 것에 대한 완전한 참조.",howbot_auto_title:"🤖 자동 보호 (항상 실행 중)",howbot_auto_desc:"24/7 스태프 개입 없이 실행됩니다.",howbot_antispam_title:"⚡ 안티 스팸",howbot_massmention_title:"📢 대량 멘션 탐지",howbot_linkfilter_title:"🔗 링크 필터",howbot_profanity_title:"🤬 욕설 필터",howbot_botdetect_title:"🤖 미승인 봇 탐지",howbot_dangrole_title:"🛡️ 위험한 역할 생성",howbot_antinuke_title:"💣 대량 채널 삭제 (안티 뉴크)",howbot_webhook_title:"🪝 웹훅 삭제",howbot_snipe_title:"📝 메시지 삭제 추적",howbot_cmd_mod_title:"⚡ 수동 명령어 — 조정",howbot_cmd_util_title:"🔧 수동 명령어 — 유틸리티",howbot_appeals_title:"📩 차단 이의 신청 시스템",howbot_appeals_desc:"완전히 Discord DM으로 운영됩니다.",howbot_appeal_start_title:"이의 신청 시작 방법",howbot_appeal_server_title:"서버 차단 이의 신청 (12문항)",howbot_appeal_game_title:"게임 차단 이의 신청",howbot_appeal_ai_title:"AI 탐지",howbot_appeal_staff_title:"스태프 검토",howbot_panel_title:"🌐 웹 패널",howbot_panel_login_title:"로그인",howbot_panel_access_title:"접근 레벨",howbot_panel_mod_title:"조정 (웹)",howbot_panel_logs_title:"로그",howbot_panel_appeals_title:"이의 신청 (웹)",howbot_panel_settings_title:"설정",howbot_panel_shift_title:"사용자 이전",howbot_panel_accounts_title:"계정",howbot_logging_title:"📋 로깅",howbot_log_what_title:"기록되는 것",howbot_log_protect_title:"로그 채널 보호",howbot_log_storage_title:"데이터 저장",howbot_read_check:"위의 모든 가이드를 읽었습니다",howbot_read_confirm:"이 확인란을 선택하면 SEB Security 봇의 작동 방식을 읽고 이해했음을 확인합니다.",howbot_read_done:"✅ 확인됨 — 준비 완료!",howbot_proceed:"✅ 패널로 이동"},
+  hi:{nav_main:"मुख्य",nav_overview:"अवलोकन",nav_commands:"कमांड",nav_moderation:"मॉडरेशन",nav_logs:"लॉग",nav_appeals:"अपील",nav_account:"खाता",nav_settings:"सेटिंग्स",nav_shift:"उपयोगकर्ता बदलें",nav_accounts:"खाते",nav_info:"जानकारी",nav_howbot:"बॉट कैसे काम करता है",topbar_subtitle:"नियंत्रण पैनल",topbar_logout:"लॉग आउट",status_checking:"जाँच हो रही है...",status_online:"ऑनलाइन",status_offline:"ऑफलाइन",stat_appeals:"अपील",stat_total:"कुल",stat_pending:"लंबित",stat_awaiting:"समीक्षा की प्रतीक्षा में",stat_logs:"लॉग",stat_recorded:"दर्ज",stat_bot:"बॉट",overview_welcome:"SEB Security नियंत्रण पैनल में आपका स्वागत है।",overview_desc:"नेविगेट करने के लिए साइडबार का उपयोग करें।",mod_user_id:"Discord उपयोगकर्ता ID",mod_user_id_ph:"जैसे 123456789012345678",mod_duration:"अवधि (मिनट)",mod_duration_ph:"जैसे 60",mod_reason:"कारण",mod_reason_ph:"इस क्रिया का कारण",mod_optional:"(वैकल्पिक)",mod_execute:"क्रिया निष्पादित करें",mod_timeout:"⏱️ टाइमआउट",mod_kick:"👢 किक",mod_ban:"🔨 बैन",mod_warn:"⚠️ चेतावनी",mod_apply_timeout:"⏱️ टाइमआउट लागू करें",mod_kick_user:"👢 उपयोगकर्ता को किक करें",mod_ban_user:"🔨 उपयोगकर्ता को बैन करें",mod_warn_user:"⚠️ उपयोगकर्ता को चेतावनी दें",mod_access_title:"एक्सेस स्तर गाइड",level_mod:"मॉडरेटर",level_mod_desc:"टाइमआउट, चेतावनी",level_admin:"एडमिन",level_admin_desc:"टाइमआउट, चेतावनी, किक, बैन",level_owner:"स्वामी / व्हाइटलिस्ट",level_owner_desc:"सभी क्रियाएं",page_logs:"मॉडरेशन लॉग",logs_empty:"अभी कोई लॉग नहीं",appeals_all:"सभी",appeals_pending:"लंबित",appeals_approved:"स्वीकृत",appeals_denied:"अस्वीकृत",appeals_col_user:"उपयोगकर्ता",appeals_col_type:"प्रकार",appeals_col_status:"स्थिति",appeals_col_submitted:"सबमिट किया",appeals_col_reviewed:"समीक्षक",appeals_approve:"स्वीकृत करें",appeals_deny:"अस्वीकृत करें",loading:"लोड हो रहा है...",no_appeals:"अभी कोई अपील नहीं",settings_theme:"पैनल थीम",settings_color:"रंग",settings_language:"भाषा",settings_display_language:"प्रदर्शन भाषा",settings_change_password:"पासवर्ड बदलें",settings_pw_desc:"सबमिट करने के बाद, बॉट Discord पर DM भेजेगा।",settings_new_password:"नया पासवर्ड",settings_pw_placeholder:"कम से कम 6 अक्षर",settings_confirm_password:"नया पासवर्ड की पुष्टि करें",settings_confirm_placeholder:"नया पासवर्ड दोहराएं",settings_request_change:"DM के माध्यम से बदलाव का अनुरोध करें",settings_account_info:"खाता जानकारी",settings_username_label:"उपयोगकर्ता नाम:",settings_access_label:"एक्सेस स्तर:",settings_discord_label:"Discord ID:",settings_pw_match:"पासवर्ड मेल नहीं खाते।",settings_pw_short:"पासवर्ड कम से कम 6 अक्षर का होना चाहिए।",settings_pw_sent:"✅ DM भेजा गया। Discord पर पुष्टि करें।",shift_desc:"अपना पैनल खाता किसी अन्य Discord उपयोगकर्ता को स्थानांतरित करें।",shift_target:"लक्ष्य Discord उपयोगकर्ता ID",shift_target_ph:"जैसे 123456789012345678",shift_btn:"खाता स्थानांतरित करें",accounts_loading:"खाते लोड हो रहे हैं...",accounts_delete:"हटाएं",mandatory_title:"जारी रखने से पहले — नीचे सब कुछ पढ़ें।",mandatory_desc:"स्टाफ सदस्य के रूप में, आपको बॉट कैसे काम करता है यह पढ़ना और समझना आवश्यक है।",howbot_intro:"बॉट जो कुछ भी करता है उसका पूर्ण संदर्भ।",howbot_auto_title:"🤖 स्वचालित सुरक्षा (हमेशा चालू)",howbot_auto_desc:"24/7 बिना स्टाफ हस्तक्षेप के चलता है।",howbot_antispam_title:"⚡ एंटी-स्पैम",howbot_massmention_title:"📢 मास मेंशन डिटेक्शन",howbot_linkfilter_title:"🔗 लिंक फ़िल्टर",howbot_profanity_title:"🤬 अपशब्द फ़िल्टर",howbot_botdetect_title:"🤖 अनधिकृत बॉट डिटेक्शन",howbot_dangrole_title:"🛡️ खतरनाक रोल निर्माण",howbot_antinuke_title:"💣 मास चैनल डिलीशन",howbot_webhook_title:"🪝 वेबहुक डिलीशन",howbot_snipe_title:"📝 संदेश हटाने की ट्रैकिंग",howbot_cmd_mod_title:"⚡ मैनुअल कमांड — मॉडरेशन",howbot_cmd_util_title:"🔧 मैनुअल कमांड — उपयोगिता",howbot_appeals_title:"📩 बैन अपील सिस्टम",howbot_appeals_desc:"पूरी तरह Discord DM के माध्यम से चलता है।",howbot_appeal_start_title:"अपील कैसे शुरू होती है",howbot_appeal_server_title:"सर्वर बैन अपील (12 प्रश्न)",howbot_appeal_game_title:"गेम बैन अपील",howbot_appeal_ai_title:"AI डिटेक्शन",howbot_appeal_staff_title:"स्टाफ समीक्षा",howbot_panel_title:"🌐 वेब पैनल",howbot_panel_login_title:"लॉगिन",howbot_panel_access_title:"एक्सेस स्तर",howbot_panel_mod_title:"मॉडरेशन (वेब)",howbot_panel_logs_title:"लॉग",howbot_panel_appeals_title:"अपील (वेब)",howbot_panel_settings_title:"सेटिंग्स",howbot_panel_shift_title:"उपयोगकर्ता बदलें",howbot_panel_accounts_title:"खाते",howbot_logging_title:"📋 लॉगिंग",howbot_log_what_title:"क्या लॉग किया जाता है",howbot_log_protect_title:"लॉग चैनल सुरक्षा",howbot_log_storage_title:"डेटा स्टोरेज",howbot_read_check:"मैंने ऊपर दी गई सभी मार्गदर्शिकाएँ पढ़ी हैं",howbot_read_confirm:"इस बॉक्स को चेक करके आप पुष्टि करते हैं कि आपने SEB Security बॉट कैसे काम करता है यह पढ़ा और समझा है।",howbot_read_done:"✅ स्वीकृत — आप तैयार हैं!",howbot_proceed:"✅ पैनल पर जाएं"},
+  sv:{nav_main:"Huvud",nav_overview:"Översikt",nav_commands:"Kommandon",nav_moderation:"Moderering",nav_logs:"Loggar",nav_appeals:"Överklaganden",nav_account:"Konto",nav_settings:"Inställningar",nav_shift:"Byt användare",nav_accounts:"Konton",nav_info:"Info",nav_howbot:"Hur boten fungerar",topbar_subtitle:"Kontrollpanel",topbar_logout:"Logga ut",status_checking:"Kontrollerar...",status_online:"Online",status_offline:"Offline",stat_appeals:"Överklaganden",stat_total:"Totalt",stat_pending:"Väntande",stat_awaiting:"Väntar på granskning",stat_logs:"Loggar",stat_recorded:"Registrerat",stat_bot:"Bot",overview_welcome:"Välkommen till SEB Security kontrollpanel.",overview_desc:"Använd sidofältet för att navigera.",mod_user_id:"Discord användar-ID",mod_user_id_ph:"t.ex. 123456789012345678",mod_duration:"Varaktighet (minuter)",mod_duration_ph:"t.ex. 60",mod_reason:"Anledning",mod_reason_ph:"Anledning till denna åtgärd",mod_optional:"(valfritt)",mod_execute:"Utför åtgärd",mod_timeout:"⏱️ Tysta",mod_kick:"👢 Sparka",mod_ban:"🔨 Banna",mod_warn:"⚠️ Varna",mod_apply_timeout:"⏱️ Tillämpa tystnad",mod_kick_user:"👢 Sparka användare",mod_ban_user:"🔨 Banna användare",mod_warn_user:"⚠️ Varna användare",mod_access_title:"Guide för åtkomstnivåer",level_mod:"Moderator",level_mod_desc:"Tystnad, Varning",level_admin:"Admin",level_admin_desc:"Tystnad, Varning, Sparka, Banna",level_owner:"Ägare / Vitlista",level_owner_desc:"Alla åtgärder",page_logs:"Modereringsloggar",logs_empty:"Inga loggar än",appeals_all:"Alla",appeals_pending:"Väntande",appeals_approved:"Godkänd",appeals_denied:"Nekad",appeals_col_user:"Användare",appeals_col_type:"Typ",appeals_col_status:"Status",appeals_col_submitted:"Inskickad",appeals_col_reviewed:"Granskad av",appeals_approve:"Godkänn",appeals_deny:"Neka",loading:"Laddar...",no_appeals:"Inga överklaganden",settings_theme:"Paneltema",settings_color:"Färg",settings_language:"Språk",settings_display_language:"Visningsspråk",settings_change_password:"Byt lösenord",settings_pw_desc:"Efter inlämning skickar boten ett DM på Discord för bekräftelse.",settings_new_password:"Nytt lösenord",settings_pw_placeholder:"Minst 6 tecken",settings_confirm_password:"Bekräfta nytt lösenord",settings_confirm_placeholder:"Upprepa det nya lösenordet",settings_request_change:"Begär ändring via DM",settings_account_info:"Kontoinformation",settings_username_label:"Användarnamn:",settings_access_label:"Åtkomstnivå:",settings_discord_label:"Discord-ID:",settings_pw_match:"Lösenorden matchar inte.",settings_pw_short:"Lösenordet måste ha minst 6 tecken.",settings_pw_sent:"✅ DM skickat. Bekräfta på Discord.",shift_desc:"Överför ditt panelkonto till en annan Discord-användare.",shift_target:"Mål Discord användar-ID",shift_target_ph:"t.ex. 123456789012345678",shift_btn:"Överför konto",accounts_loading:"Laddar konton...",accounts_delete:"Ta bort",mandatory_title:"Innan du fortsätter — läs allt nedan.",mandatory_desc:"Som personalmedlem måste du läsa och förstå hur boten fungerar.",howbot_intro:"Fullständig referens för allt boten gör.",howbot_auto_title:"🤖 Automatiskt skydd (alltid aktivt)",howbot_auto_desc:"Körs dygnet runt.",howbot_antispam_title:"⚡ Anti-Spam",howbot_massmention_title:"📢 Massomniämnande-detektion",howbot_linkfilter_title:"🔗 Länkfilter",howbot_profanity_title:"🤬 Svordomar-filter",howbot_botdetect_title:"🤖 Icke-auktoriserad bot-detektion",howbot_dangrole_title:"🛡️ Skapande av farliga roller",howbot_antinuke_title:"💣 Massborttagning av kanaler",howbot_webhook_title:"🪝 Webhook-borttagning",howbot_snipe_title:"📝 Spårning av meddelandeborttagning",howbot_cmd_mod_title:"⚡ Manuella kommandon — Moderering",howbot_cmd_util_title:"🔧 Manuella kommandon — Verktyg",howbot_appeals_title:"📩 Ban-överklagande system",howbot_appeals_desc:"Fungerar helt via Discord DMs.",howbot_appeal_start_title:"Hur överklaganden börjar",howbot_appeal_server_title:"Serverban-överklagande (12 frågor)",howbot_appeal_game_title:"Spelban-överklagande",howbot_appeal_ai_title:"AI-detektion",howbot_appeal_staff_title:"Personalgranskning",howbot_panel_title:"🌐 Webbpanel",howbot_panel_login_title:"Inloggning",howbot_panel_access_title:"Åtkomstnivåer",howbot_panel_mod_title:"Moderering (webb)",howbot_panel_logs_title:"Loggar",howbot_panel_appeals_title:"Överklaganden (webb)",howbot_panel_settings_title:"Inställningar",howbot_panel_shift_title:"Byt användare",howbot_panel_accounts_title:"Konton",howbot_logging_title:"📋 Loggning",howbot_log_what_title:"Vad som loggas",howbot_log_protect_title:"Loggkanalskydd",howbot_log_storage_title:"Datalagring",howbot_read_check:"Jag har läst alla guider ovan",howbot_read_confirm:"Genom att markera den här rutan bekräftar du att du har läst och förstått hur SEB Security fungerar.",howbot_read_done:"✅ Bekräftad — du är klar!",howbot_proceed:"✅ Gå till panelen"},
+  no:{nav_main:"Hoved",nav_overview:"Oversikt",nav_commands:"Kommandoer",nav_moderation:"Moderering",nav_logs:"Logger",nav_appeals:"Klager",nav_account:"Konto",nav_settings:"Innstillinger",nav_shift:"Bytt bruker",nav_accounts:"Kontoer",nav_info:"Info",nav_howbot:"Slik fungerer boten",topbar_subtitle:"Kontrollpanel",topbar_logout:"Logg ut",status_checking:"Sjekker...",status_online:"Online",status_offline:"Offline",stat_appeals:"Klager",stat_total:"Totalt",stat_pending:"Venter",stat_awaiting:"Venter på gjennomgang",stat_logs:"Logger",stat_recorded:"Registrert",stat_bot:"Bot",overview_welcome:"Velkommen til SEB Security kontrollpanel.",overview_desc:"Bruk sidefeltet til å navigere.",mod_user_id:"Discord bruker-ID",mod_user_id_ph:"f.eks. 123456789012345678",mod_duration:"Varighet (minutter)",mod_duration_ph:"f.eks. 60",mod_reason:"Grunn",mod_reason_ph:"Grunn for denne handlingen",mod_optional:"(valgfritt)",mod_execute:"Utfør handling",mod_timeout:"⏱️ Mute",mod_kick:"👢 Spark",mod_ban:"🔨 Bann",mod_warn:"⚠️ Advar",mod_apply_timeout:"⏱️ Bruk mute",mod_kick_user:"👢 Spark bruker",mod_ban_user:"🔨 Bann bruker",mod_warn_user:"⚠️ Advar bruker",mod_access_title:"Guide for tilgangsnivåer",level_mod:"Moderator",level_mod_desc:"Mute, Advarsel",level_admin:"Admin",level_admin_desc:"Mute, Advarsel, Spark, Bann",level_owner:"Eier / Hviteliste",level_owner_desc:"Alle handlinger",page_logs:"Modereringslogger",logs_empty:"Ingen logger ennå",appeals_all:"Alle",appeals_pending:"Venter",appeals_approved:"Godkjent",appeals_denied:"Avvist",appeals_col_user:"Bruker",appeals_col_type:"Type",appeals_col_status:"Status",appeals_col_submitted:"Sendt inn",appeals_col_reviewed:"Gjennomgått av",appeals_approve:"Godkjenn",appeals_deny:"Avvis",loading:"Laster...",no_appeals:"Ingen klager",settings_theme:"Paneltema",settings_color:"Farge",settings_language:"Språk",settings_display_language:"Visningsspråk",settings_change_password:"Endre passord",settings_pw_desc:"Etter innsending sender boten en DM på Discord for bekreftelse.",settings_new_password:"Nytt passord",settings_pw_placeholder:"Minst 6 tegn",settings_confirm_password:"Bekreft nytt passord",settings_confirm_placeholder:"Gjenta det nye passordet",settings_request_change:"Be om endring via DM",settings_account_info:"Kontoinformasjon",settings_username_label:"Brukernavn:",settings_access_label:"Tilgangsnivå:",settings_discord_label:"Discord-ID:",settings_pw_match:"Passordene stemmer ikke overens.",settings_pw_short:"Passordet må ha minst 6 tegn.",settings_pw_sent:"✅ DM sendt. Bekreft på Discord.",shift_desc:"Overfør panelkontoen din til en annen Discord-bruker.",shift_target:"Mål Discord bruker-ID",shift_target_ph:"f.eks. 123456789012345678",shift_btn:"Overfør konto",accounts_loading:"Laster kontoer...",accounts_delete:"Slett",mandatory_title:"Før du fortsetter — les alt nedenfor.",mandatory_desc:"Som personalmedlem må du lese og forstå hvordan boten fungerer.",howbot_intro:"Komplett referanse for alt boten gjør.",howbot_auto_title:"🤖 Automatisk beskyttelse (alltid aktiv)",howbot_auto_desc:"Kjører 24/7.",howbot_antispam_title:"⚡ Anti-Spam",howbot_massmention_title:"📢 Masseomtale-deteksjon",howbot_linkfilter_title:"🔗 Lenkefilter",howbot_profanity_title:"🤬 Banning-filter",howbot_botdetect_title:"🤖 Uautorisert bot-deteksjon",howbot_dangrole_title:"🛡️ Farlig rolle-oppretting",howbot_antinuke_title:"💣 Massesletting av kanaler",howbot_webhook_title:"🪝 Webhook-sletting",howbot_snipe_title:"📝 Sporing av meldingssletting",howbot_cmd_mod_title:"⚡ Manuelle kommandoer — Moderering",howbot_cmd_util_title:"🔧 Manuelle kommandoer — Verktøy",howbot_appeals_title:"📩 Bann-klage system",howbot_appeals_desc:"Fungerer helt via Discord DMs.",howbot_appeal_start_title:"Slik starter klager",howbot_appeal_server_title:"Serverbann-klage (12 spørsmål)",howbot_appeal_game_title:"Spillbann-klage",howbot_appeal_ai_title:"AI-deteksjon",howbot_appeal_staff_title:"Personalgjennomgang",howbot_panel_title:"🌐 Webpanel",howbot_panel_login_title:"Innlogging",howbot_panel_access_title:"Tilgangsnivåer",howbot_panel_mod_title:"Moderering (web)",howbot_panel_logs_title:"Logger",howbot_panel_appeals_title:"Klager (web)",howbot_panel_settings_title:"Innstillinger",howbot_panel_shift_title:"Bytt bruker",howbot_panel_accounts_title:"Kontoer",howbot_logging_title:"📋 Logging",howbot_log_what_title:"Hva logges",howbot_log_protect_title:"Loggkanalsbeskyttelse",howbot_log_storage_title:"Datalagring",howbot_read_check:"Jeg har lest alle guidene ovenfor",howbot_read_confirm:"Ved å merke av denne boksen bekrefter du at du har lest og forstått hvordan SEB Security fungerer.",howbot_read_done:"✅ Bekreftet — du er klar!",howbot_proceed:"✅ Gå til panel"},
+  da:{nav_main:"Hoved",nav_overview:"Oversigt",nav_commands:"Kommandoer",nav_moderation:"Moderering",nav_logs:"Logfiler",nav_appeals:"Klager",nav_account:"Konto",nav_settings:"Indstillinger",nav_shift:"Skift bruger",nav_accounts:"Konti",nav_info:"Info",nav_howbot:"Sådan fungerer botten",topbar_subtitle:"Kontrolpanel",topbar_logout:"Log ud",status_checking:"Kontrollerer...",status_online:"Online",status_offline:"Offline",stat_appeals:"Klager",stat_total:"I alt",stat_pending:"Afventer",stat_awaiting:"Afventer gennemgang",stat_logs:"Logfiler",stat_recorded:"Registreret",stat_bot:"Bot",overview_welcome:"Velkommen til SEB Security kontrolpanel.",overview_desc:"Brug sidebjælken til at navigere.",mod_user_id:"Discord bruger-ID",mod_user_id_ph:"f.eks. 123456789012345678",mod_duration:"Varighed (minutter)",mod_duration_ph:"f.eks. 60",mod_reason:"Årsag",mod_reason_ph:"Årsag til denne handling",mod_optional:"(valgfrit)",mod_execute:"Udfør handling",mod_timeout:"⏱️ Mute",mod_kick:"👢 Kick",mod_ban:"🔨 Ban",mod_warn:"⚠️ Advar",mod_apply_timeout:"⏱️ Anvend mute",mod_kick_user:"👢 Kick bruger",mod_ban_user:"🔨 Ban bruger",mod_warn_user:"⚠️ Advar bruger",mod_access_title:"Adgangsniveau guide",level_mod:"Moderator",level_mod_desc:"Mute, Advarsel",level_admin:"Admin",level_admin_desc:"Mute, Advarsel, Kick, Ban",level_owner:"Ejer / Hvidliste",level_owner_desc:"Alle handlinger",page_logs:"Modereringslogfiler",logs_empty:"Ingen logfiler endnu",appeals_all:"Alle",appeals_pending:"Afventer",appeals_approved:"Godkendt",appeals_denied:"Afvist",appeals_col_user:"Bruger",appeals_col_type:"Type",appeals_col_status:"Status",appeals_col_submitted:"Indsendt",appeals_col_reviewed:"Gennemgået af",appeals_approve:"Godkend",appeals_deny:"Afvis",loading:"Indlæser...",no_appeals:"Ingen klager",settings_theme:"Paneltema",settings_color:"Farve",settings_language:"Sprog",settings_display_language:"Visningssprog",settings_change_password:"Skift adgangskode",settings_pw_desc:"Efter indsendelse sender botten en DM på Discord for bekræftelse.",settings_new_password:"Ny adgangskode",settings_pw_placeholder:"Mindst 6 tegn",settings_confirm_password:"Bekræft ny adgangskode",settings_confirm_placeholder:"Gentag den nye adgangskode",settings_request_change:"Anmod om ændring via DM",settings_account_info:"Kontooplysninger",settings_username_label:"Brugernavn:",settings_access_label:"Adgangsniveau:",settings_discord_label:"Discord-ID:",settings_pw_match:"Adgangskoderne stemmer ikke overens.",settings_pw_short:"Adgangskoden skal have mindst 6 tegn.",settings_pw_sent:"✅ DM sendt. Bekræft på Discord.",shift_desc:"Overfør din panelkonto til en anden Discord-bruger.",shift_target:"Mål Discord bruger-ID",shift_target_ph:"f.eks. 123456789012345678",shift_btn:"Overfør konto",accounts_loading:"Indlæser konti...",accounts_delete:"Slet",mandatory_title:"Inden du fortsætter — læs alt herunder.",mandatory_desc:"Som personalemedlem skal du læse og forstå, hvordan botten fungerer.",howbot_intro:"Komplet reference for alt botten gør.",howbot_auto_title:"🤖 Automatisk beskyttelse (altid aktiv)",howbot_auto_desc:"Kører 24/7.",howbot_antispam_title:"⚡ Anti-Spam",howbot_massmention_title:"📢 Masseomtale detektion",howbot_linkfilter_title:"🔗 Linkfilter",howbot_profanity_title:"🤬 Bandeords filter",howbot_botdetect_title:"🤖 Uautoriseret bot detektion",howbot_dangrole_title:"🛡️ Farlig rolloprettelse",howbot_antinuke_title:"💣 Massesletning af kanaler",howbot_webhook_title:"🪝 Webhook sletning",howbot_snipe_title:"📝 Sporing af meddelelses-sletning",howbot_cmd_mod_title:"⚡ Manuelle kommandoer — Moderering",howbot_cmd_util_title:"🔧 Manuelle kommandoer — Værktøjer",howbot_appeals_title:"📩 Ban-klage system",howbot_appeals_desc:"Fungerer udelukkende via Discord DMs.",howbot_appeal_start_title:"Sådan starter klager",howbot_appeal_server_title:"Serverban klage (12 spørgsmål)",howbot_appeal_game_title:"Spilleban klage",howbot_appeal_ai_title:"AI detektion",howbot_appeal_staff_title:"Personalegennemgang",howbot_panel_title:"🌐 Webpanel",howbot_panel_login_title:"Login",howbot_panel_access_title:"Adgangsniveauer",howbot_panel_mod_title:"Moderering (web)",howbot_panel_logs_title:"Logfiler",howbot_panel_appeals_title:"Klager (web)",howbot_panel_settings_title:"Indstillinger",howbot_panel_shift_title:"Skift bruger",howbot_panel_accounts_title:"Konti",howbot_logging_title:"📋 Logning",howbot_log_what_title:"Hvad der logges",howbot_log_protect_title:"Logkanal beskyttelse",howbot_log_storage_title:"Datalagring",howbot_read_check:"Jeg har læst alle guiderne ovenfor",howbot_read_confirm:"Ved at markere dette felt bekræfter du, at du har læst og forstået, hvordan SEB Security fungerer.",howbot_read_done:"✅ Bekræftet — du er klar!",howbot_proceed:"✅ Gå til panel"},
+  fi:{nav_main:"Pää",nav_overview:"Yleiskatsaus",nav_commands:"Komennot",nav_moderation:"Moderointi",nav_logs:"Lokit",nav_appeals:"Valitukset",nav_account:"Tili",nav_settings:"Asetukset",nav_shift:"Vaihda käyttäjä",nav_accounts:"Tilit",nav_info:"Info",nav_howbot:"Miten botti toimii",topbar_subtitle:"Ohjauspaneeli",topbar_logout:"Kirjaudu ulos",status_checking:"Tarkistetaan...",status_online:"Online",status_offline:"Offline",stat_appeals:"Valitukset",stat_total:"Yhteensä",stat_pending:"Odottaa",stat_awaiting:"Odottaa tarkistusta",stat_logs:"Lokit",stat_recorded:"Tallennettu",stat_bot:"Botti",overview_welcome:"Tervetuloa SEB Security ohjauspaneeliin.",overview_desc:"Käytä sivupalkkia navigointiin.",mod_user_id:"Discord käyttäjä-ID",mod_user_id_ph:"esim. 123456789012345678",mod_duration:"Kesto (minuuttia)",mod_duration_ph:"esim. 60",mod_reason:"Syy",mod_reason_ph:"Tämän toiminnon syy",mod_optional:"(valinnainen)",mod_execute:"Suorita toiminto",mod_timeout:"⏱️ Hiljennys",mod_kick:"👢 Potkaise",mod_ban:"🔨 Porttikielto",mod_warn:"⚠️ Varoitus",mod_apply_timeout:"⏱️ Käytä hiljennystä",mod_kick_user:"👢 Potkaise käyttäjä",mod_ban_user:"🔨 Porttikielto käyttäjälle",mod_warn_user:"⚠️ Varoita käyttäjää",mod_access_title:"Käyttötasojen opas",level_mod:"Moderaattori",level_mod_desc:"Hiljennys, Varoitus",level_admin:"Admin",level_admin_desc:"Hiljennys, Varoitus, Potkaise, Porttikielto",level_owner:"Omistaja / Valkolista",level_owner_desc:"Kaikki toiminnot",page_logs:"Moderointilokit",logs_empty:"Ei lokeja vielä",appeals_all:"Kaikki",appeals_pending:"Odottaa",appeals_approved:"Hyväksytty",appeals_denied:"Hylätty",appeals_col_user:"Käyttäjä",appeals_col_type:"Tyyppi",appeals_col_status:"Tila",appeals_col_submitted:"Lähetetty",appeals_col_reviewed:"Tarkistanut",appeals_approve:"Hyväksy",appeals_deny:"Hylkää",loading:"Ladataan...",no_appeals:"Ei valituksia",settings_theme:"Paneeliteema",settings_color:"Väri",settings_language:"Kieli",settings_display_language:"Näyttökieli",settings_change_password:"Vaihda salasana",settings_pw_desc:"Lähetyksen jälkeen botti lähettää sinulle Discord DM:n vahvistusta varten.",settings_new_password:"Uusi salasana",settings_pw_placeholder:"Vähintään 6 merkkiä",settings_confirm_password:"Vahvista uusi salasana",settings_confirm_placeholder:"Toista uusi salasana",settings_request_change:"Pyydä muutosta DM:llä",settings_account_info:"Tilin tiedot",settings_username_label:"Käyttäjänimi:",settings_access_label:"Käyttötaso:",settings_discord_label:"Discord-ID:",settings_pw_match:"Salasanat eivät täsmää.",settings_pw_short:"Salasanassa täytyy olla vähintään 6 merkkiä.",settings_pw_sent:"✅ DM lähetetty. Vahvista Discordissa.",shift_desc:"Siirrä paneelitilisi toiselle Discord-käyttäjälle.",shift_target:"Kohde Discord käyttäjä-ID",shift_target_ph:"esim. 123456789012345678",shift_btn:"Siirrä tili",accounts_loading:"Ladataan tilejä...",accounts_delete:"Poista",mandatory_title:"Ennen kuin jatkat — lue kaikki alla oleva.",mandatory_desc:"Henkilöstön jäsenenä sinun täytyy lukea ja ymmärtää miten botti toimii.",howbot_intro:"Täydellinen viite kaikelle mitä botti tekee.",howbot_auto_title:"🤖 Automaattinen suojaus (aina päällä)",howbot_auto_desc:"Toimii 24/7.",howbot_antispam_title:"⚡ Anti-Spam",howbot_massmention_title:"📢 Massmainintojen tunnistus",howbot_linkfilter_title:"🔗 Linkkisuodatin",howbot_profanity_title:"🤬 Kiroilusuodatin",howbot_botdetect_title:"🤖 Luvattomien bottien tunnistus",howbot_dangrole_title:"🛡️ Vaarallisten roolien luominen",howbot_antinuke_title:"💣 Kanavien massapoisto",howbot_webhook_title:"🪝 Webhookien poisto",howbot_snipe_title:"📝 Viestien poiston seuranta",howbot_cmd_mod_title:"⚡ Manuaaliset komennot — Moderointi",howbot_cmd_util_title:"🔧 Manuaaliset komennot — Apuohjelmat",howbot_appeals_title:"📩 Kiellon valitusjärjestelmä",howbot_appeals_desc:"Toimii kokonaan Discord DM:ien kautta.",howbot_appeal_start_title:"Miten valitukset alkavat",howbot_appeal_server_title:"Palvelimen kiellon valitus (12 kysymystä)",howbot_appeal_game_title:"Pelin kiellon valitus",howbot_appeal_ai_title:"Tekoälyn tunnistus",howbot_appeal_staff_title:"Henkilökunnan tarkistus",howbot_panel_title:"🌐 Verkkopaneeli",howbot_panel_login_title:"Kirjautuminen",howbot_panel_access_title:"Käyttötasot",howbot_panel_mod_title:"Moderointi (web)",howbot_panel_logs_title:"Lokit",howbot_panel_appeals_title:"Valitukset (web)",howbot_panel_settings_title:"Asetukset",howbot_panel_shift_title:"Vaihda käyttäjä",howbot_panel_accounts_title:"Tilit",howbot_logging_title:"📋 Lokitus",howbot_log_what_title:"Mitä tallennetaan",howbot_log_protect_title:"Lokikanavan suojaus",howbot_log_storage_title:"Tietojen tallennus",howbot_read_check:"Olen lukenut kaikki yllä olevat oppaat",howbot_read_confirm:"Valitsemalla tämän ruudun vahvistat, että olet lukenut ja ymmärtänyt miten SEB Security toimii.",howbot_read_done:"✅ Vahvistettu — olet valmis!",howbot_proceed:"✅ Siirry paneeliin"},
+  ro:{nav_main:"Principal",nav_overview:"Prezentare generală",nav_commands:"Comenzi",nav_moderation:"Moderare",nav_logs:"Jurnale",nav_appeals:"Contestații",nav_account:"Cont",nav_settings:"Setări",nav_shift:"Transferă utilizator",nav_accounts:"Conturi",nav_info:"Info",nav_howbot:"Cum funcționează botul",topbar_subtitle:"Panou de control",topbar_logout:"Deconectare",status_checking:"Se verifică...",status_online:"Online",status_offline:"Offline",stat_appeals:"Contestații",stat_total:"Total",stat_pending:"În așteptare",stat_awaiting:"Așteaptă revizuire",stat_logs:"Jurnale",stat_recorded:"Înregistrat",stat_bot:"Bot",overview_welcome:"Bun venit la panoul de control SEB Security.",overview_desc:"Folosiți bara laterală pentru navigare.",mod_user_id:"ID utilizator Discord",mod_user_id_ph:"ex. 123456789012345678",mod_duration:"Durată (minute)",mod_duration_ph:"ex. 60",mod_reason:"Motiv",mod_reason_ph:"Motivul acestei acțiuni",mod_optional:"(opțional)",mod_execute:"Execută acțiunea",mod_timeout:"⏱️ Restricție temporară",mod_kick:"👢 Expulzare",mod_ban:"🔨 Interzicere",mod_warn:"⚠️ Avertisment",mod_apply_timeout:"⏱️ Aplică restricție",mod_kick_user:"👢 Expulzează utilizator",mod_ban_user:"🔨 Interzice utilizator",mod_warn_user:"⚠️ Avertizează utilizator",mod_access_title:"Ghid niveluri de acces",level_mod:"Moderator",level_mod_desc:"Restricție temporară, Avertisment",level_admin:"Admin",level_admin_desc:"Restricție, Avertisment, Expulzare, Interzicere",level_owner:"Proprietar / Listă albă",level_owner_desc:"Toate acțiunile",page_logs:"Jurnale de moderare",logs_empty:"Nicio înregistrare",appeals_all:"Toate",appeals_pending:"În așteptare",appeals_approved:"Aprobat",appeals_denied:"Respins",appeals_col_user:"Utilizator",appeals_col_type:"Tip",appeals_col_status:"Stare",appeals_col_submitted:"Trimis",appeals_col_reviewed:"Revizuit de",appeals_approve:"Aprobă",appeals_deny:"Respinge",loading:"Se încarcă...",no_appeals:"Nicio contestație",settings_theme:"Temă panou",settings_color:"Culoare",settings_language:"Limbă",settings_display_language:"Limbă de afișare",settings_change_password:"Schimbă parola",settings_pw_desc:"După trimitere, botul vă va trimite un DM pe Discord pentru confirmare.",settings_new_password:"Parolă nouă",settings_pw_placeholder:"Minimum 6 caractere",settings_confirm_password:"Confirmați parola nouă",settings_confirm_placeholder:"Repetați parola nouă",settings_request_change:"Solicită schimbare prin DM",settings_account_info:"Informații cont",settings_username_label:"Nume utilizator:",settings_access_label:"Nivel de acces:",settings_discord_label:"ID Discord:",settings_pw_match:"Parolele nu se potrivesc.",settings_pw_short:"Parola trebuie să aibă cel puțin 6 caractere.",settings_pw_sent:"✅ DM trimis. Confirmați pe Discord.",shift_desc:"Transferați contul panoului dvs. unui alt utilizator Discord.",shift_target:"ID utilizator Discord țintă",shift_target_ph:"ex. 123456789012345678",shift_btn:"Transferă cont",accounts_loading:"Se încarcă conturile...",accounts_delete:"Șterge",mandatory_title:"Înainte de a continua — citiți totul de mai jos.",mandatory_desc:"Ca membru al personalului, trebuie să citiți și să înțelegeți cum funcționează botul.",howbot_intro:"Referință completă pentru tot ceea ce face botul.",howbot_auto_title:"🤖 Protecții automate (mereu active)",howbot_auto_desc:"Funcționează 24/7.",howbot_antispam_title:"⚡ Anti-Spam",howbot_massmention_title:"📢 Detectare mențiuni în masă",howbot_linkfilter_title:"🔗 Filtru link-uri",howbot_profanity_title:"🤬 Filtru cuvinte vulgare",howbot_botdetect_title:"🤖 Detectare boți neautorizați",howbot_dangrole_title:"🛡️ Creare roluri periculoase",howbot_antinuke_title:"💣 Ștergere masivă canale",howbot_webhook_title:"🪝 Ștergere webhook-uri",howbot_snipe_title:"📝 Urmărire ștergere mesaje",howbot_cmd_mod_title:"⚡ Comenzi manuale — Moderare",howbot_cmd_util_title:"🔧 Comenzi manuale — Utilități",howbot_appeals_title:"📩 Sistem contestații ban",howbot_appeals_desc:"Funcționează complet prin DM Discord.",howbot_appeal_start_title:"Cum încep contestațiile",howbot_appeal_server_title:"Contestație ban server (12 întrebări)",howbot_appeal_game_title:"Contestație ban joc",howbot_appeal_ai_title:"Detectare AI",howbot_appeal_staff_title:"Revizuire personal",howbot_panel_title:"🌐 Panou web",howbot_panel_login_title:"Autentificare",howbot_panel_access_title:"Niveluri de acces",howbot_panel_mod_title:"Moderare (web)",howbot_panel_logs_title:"Jurnale",howbot_panel_appeals_title:"Contestații (web)",howbot_panel_settings_title:"Setări",howbot_panel_shift_title:"Transferă utilizator",howbot_panel_accounts_title:"Conturi",howbot_logging_title:"📋 Jurnalizare",howbot_log_what_title:"Ce se jurnalizează",howbot_log_protect_title:"Protecție canal jurnal",howbot_log_storage_title:"Stocare date",howbot_read_check:"Am citit toate ghidurile de mai sus",howbot_read_confirm:"Bifând această casetă confirmați că ați citit și înțeles cum funcționează SEB Security.",howbot_read_done:"✅ Confirmat — ești gata!",howbot_proceed:"✅ Mergi la panou"},
+};
+
+// ─── i18n engine ────────────────────────────────────────────────────────────
+let currentLang = 'en';
+
+function t(key) {
+  return (LANGS[currentLang] && LANGS[currentLang][key]) || LANGS['en'][key] || key;
+}
+
+function applyLanguage(lang) {
+  if (!LANGS[lang]) lang = 'en';
+  currentLang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    const val = t(key);
+    if (val) el.textContent = val;
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    const key = el.getAttribute('data-i18n-placeholder');
+    const val = t(key);
+    if (val) el.placeholder = val;
+  });
+  // RTL support for Arabic
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.documentElement.lang = lang;
+}
+
+// ─── State ───────────────────────────────────────────────────────────────────
 let me = null;
 let currentColor = 'default';
 let currentModAction = 'timeout';
+let mandatoryMode = false;
 
 function getToken() { return sessionStorage.getItem('auth_token') || ''; }
 
@@ -700,6 +1098,7 @@ function authFetch(url, opts = {}) {
   return fetch(url, { ...opts, headers });
 }
 
+// ─── Init ────────────────────────────────────────────────────────────────────
 async function init() {
   const token = getToken();
   if (!token) { window.location.href = '/login'; return; }
@@ -710,6 +1109,13 @@ async function init() {
 
   try {
     me = await r.json();
+
+    // Apply saved language first, before anything else renders
+    const savedLang = me.settings?.language || localStorage.getItem('seb_lang') || 'en';
+    const sel = document.getElementById('languageSelect');
+    if (sel) sel.value = savedLang;
+    applyLanguage(savedLang);
+
     applyUserInfo();
     await loadCommands();
     checkBotStatus();
@@ -722,14 +1128,90 @@ async function init() {
     if (me.hasModerationAccess) { show('nav-moderation'); setupModTabs(); }
     if (me.hasAccountsAccess) { show('nav-accounts'); loadAccounts(); }
 
-    if (!me.hasLogAccess && !me.hasAppealAccess) {
-      if (!me.hasModerationAccess) showPage('commands');
+    // Check if mandatory reading is needed
+    const ackKey = 'seb_ack_' + me.username;
+    if (!localStorage.getItem(ackKey)) {
+      showMandatoryHowBot();
+    } else {
+      if (!me.hasLogAccess && !me.hasAppealAccess && !me.hasModerationAccess) {
+        showPage('commands');
+      }
     }
   } catch (err) { console.error('Panel init error:', err); }
 }
 
-function show(id) { document.getElementById(id).style.display = 'flex'; }
+function show(id) {
+  const el = document.getElementById(id);
+  if (el) el.style.display = 'flex';
+}
 
+// ─── Mandatory How-Bot-Works flow ────────────────────────────────────────────
+function showMandatoryHowBot() {
+  mandatoryMode = true;
+  // Hide all nav items except howbot and settings
+  const allowedNav = ['nav-howbot', 'nav-settings'];
+  document.querySelectorAll('.nav-item').forEach(el => {
+    if (!allowedNav.includes(el.id)) el.style.display = 'none';
+  });
+  document.querySelectorAll('.nav-label').forEach(el => el.style.display = 'none');
+  // Show howbot
+  showPage('howbot');
+  // Show the mandatory banner
+  const banner = document.getElementById('mandatoryBanner');
+  if (banner) banner.style.display = 'flex';
+}
+
+function proceedToPanel() {
+  const ackKey = 'seb_ack_' + me.username;
+  localStorage.setItem(ackKey, '1');
+  mandatoryMode = false;
+
+  // Restore nav
+  document.querySelectorAll('.nav-label').forEach(el => el.style.display = '');
+  document.getElementById('nav-overview').style.display = 'flex';
+  document.getElementById('nav-commands').style.display = 'flex';
+  document.getElementById('nav-settings').style.display = 'flex';
+  document.getElementById('nav-howbot').style.display = 'flex';
+
+  if (me.hasLogAccess) show('nav-logs');
+  if (me.hasAppealAccess) show('nav-appeals');
+  if (me.hasShiftAccess) show('nav-shift');
+  if (me.hasModerationAccess) show('nav-moderation');
+  if (me.hasAccountsAccess) show('nav-accounts');
+
+  const banner = document.getElementById('mandatoryBanner');
+  if (banner) banner.style.display = 'none';
+
+  showPage('overview');
+}
+
+// ─── Navigation ───────────────────────────────────────────────────────────────
+function showPage(name) {
+  if (mandatoryMode && name !== 'howbot' && name !== 'settings') return;
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const page = document.getElementById('page-' + name);
+  const nav = document.getElementById('nav-' + name);
+  if (page) page.classList.add('active');
+  if (nav) nav.classList.add('active');
+}
+
+// ─── Checkbox ─────────────────────────────────────────────────────────────────
+function onReadAllChange(checkbox) {
+  const done = document.getElementById('readAllDone');
+  const proceedWrap = document.getElementById('proceedBtnWrap');
+  if (checkbox.checked) {
+    if (done) done.style.display = 'block';
+    if (proceedWrap) proceedWrap.style.display = 'block';
+    // Scroll to proceed button
+    setTimeout(() => proceedWrap?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 100);
+  } else {
+    if (done) done.style.display = 'none';
+    if (proceedWrap) proceedWrap.style.display = 'none';
+  }
+}
+
+// ─── User Info ───────────────────────────────────────────────────────────────
 function applyUserInfo() {
   document.getElementById('userName').textContent = me.username;
   document.getElementById('userAvatar').textContent = me.username[0].toUpperCase();
@@ -738,6 +1220,7 @@ function applyUserInfo() {
   document.getElementById('settingsDiscord').textContent = me.discordId;
 }
 
+// ─── Moderation ───────────────────────────────────────────────────────────────
 function setupModTabs() {
   if (!me.canKick) document.getElementById('modtab-kick').classList.add('disabled');
   else document.getElementById('modtab-kick').classList.remove('disabled');
@@ -750,24 +1233,25 @@ function setModAction(action) {
   if (action === 'kick' && !me.canKick) return;
   if (action === 'ban' && !me.canBan) return;
   currentModAction = action;
-  document.querySelectorAll('.action-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.action-tab').forEach(tab => tab.classList.remove('active'));
   const tab = document.getElementById('modtab-' + action);
   if (tab && !tab.classList.contains('disabled')) tab.classList.add('active');
   document.getElementById('modDurationGroup').style.display = action === 'timeout' ? 'block' : 'none';
   const btn = document.getElementById('modSubmitBtn');
-  btn.className = 'btn ' + (action === 'ban' ? 'btn-danger' : action === 'warn' ? 'btn-warn' : action === 'kick' ? 'btn-danger' : 'btn-primary');
-  btn.textContent = { timeout: '⏱️ Apply Timeout', kick: '👢 Kick User', ban: '🔨 Ban User', warn: '⚠️ Warn User' }[action] || 'Execute';
+  btn.className = 'btn ' + (action === 'ban' || action === 'kick' ? 'btn-danger' : action === 'warn' ? 'btn-warn' : 'btn-primary');
+  const labels = { timeout: t('mod_apply_timeout'), kick: t('mod_kick_user'), ban: t('mod_ban_user'), warn: t('mod_warn_user') };
+  btn.textContent = labels[action] || t('mod_execute');
 }
 
 async function submitModAction() {
   const userId = document.getElementById('modUserId').value.trim();
   const reason = document.getElementById('modReason').value.trim();
-  if (!userId) { showModAlert('error', 'Enter a Discord User ID.'); return; }
+  if (!userId) { showModAlert('error', t('mod_enter_id') || 'Enter a Discord User ID.'); return; }
 
   const body = { userId, reason };
   if (currentModAction === 'timeout') {
     const mins = parseInt(document.getElementById('modDuration').value);
-    if (!mins || mins < 1) { showModAlert('error', 'Enter a valid duration in minutes.'); return; }
+    if (!mins || mins < 1) { showModAlert('error', t('mod_enter_duration') || 'Enter a valid duration.'); return; }
     body.minutes = mins;
   }
 
@@ -783,216 +1267,241 @@ async function submitModAction() {
     const d = await r.json();
     if (!r.ok) { showModAlert('error', d.error || 'Action failed.'); }
     else {
-      const label = { timeout: `User timed out for ${body.minutes} minutes.`, kick: 'User kicked.', ban: 'User banned. Appeal DM sent.', warn: 'User warned via DM.' }[currentModAction];
-      showModAlert('success', '✅ ' + label);
+      const labels = {
+        timeout: `${t('stat_bot')||'User'} timed out for ${body.minutes} minutes.`,
+        kick: t('mod_kick_user') + ' — done.',
+        ban: 'User banned. Appeal DM sent.',
+        warn: 'User warned via DM.'
+      };
+      showModAlert('success', '✅ ' + (labels[currentModAction] || 'Done.'));
       document.getElementById('modUserId').value = '';
       document.getElementById('modReason').value = '';
-      if (currentModAction === 'timeout') document.getElementById('modDuration').value = '';
+      if (document.getElementById('modDuration')) document.getElementById('modDuration').value = '';
     }
-  } catch { showModAlert('error', 'Could not connect.'); }
-  btn.disabled = false; btn.textContent = origText;
+  } catch { showModAlert('error', 'Request failed.'); }
+
+  btn.disabled = false;
+  btn.textContent = origText;
 }
 
 function showModAlert(type, msg) {
   const el = document.getElementById('modAlert');
   el.className = 'alert alert-' + type;
   el.textContent = msg;
-  setTimeout(() => { el.className = 'alert alert-hidden'; }, 4000);
+  el.style.display = 'block';
+  setTimeout(() => { el.style.display = 'none'; }, 5000);
 }
 
-async function checkBotStatus() {
+// ─── Logs ─────────────────────────────────────────────────────────────────────
+async function loadLogs() {
   try {
-    const r = await fetch('/health');
-    const d = await r.json();
-    const online = d.bot === 'online';
-    document.getElementById('botDot').className = 'dot ' + (online ? 'online' : 'offline');
-    document.getElementById('botStatusText').textContent = online ? 'Online' : 'Starting...';
-    document.getElementById('statDot').className = 'dot ' + (online ? 'online' : 'offline');
-    document.getElementById('statBotText').textContent = online ? 'Online' : 'Starting...';
+    const r = await authFetch('/api/logs');
+    if (!r.ok) return;
+    const { logs } = await r.json();
+    const container = document.getElementById('logsContainer');
+    if (!logs || !logs.length) {
+      container.innerHTML = `<div class="empty"><div class="empty-icon">📋</div>${t('logs_empty')}</div>`;
+      return;
+    }
+    container.innerHTML = logs.map(l => `
+      <div class="log-item">
+        <div class="log-title">${esc(l.title || '')}</div>
+        <div class="log-desc">${esc(l.description || '')}</div>
+        <div class="log-time">${l.timestamp ? new Date(l.timestamp).toLocaleString() : ''}</div>
+      </div>`).join('');
   } catch {}
 }
 
-function showPage(name) {
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-  document.getElementById('page-' + name)?.classList.add('active');
-  document.getElementById('nav-' + name)?.classList.add('active');
-}
-
-async function loadCommands() {
-  const r = await authFetch('/api/commands');
-  const cmds = await r.json();
-  document.getElementById('commandsGrid').innerHTML = cmds.map(c =>
-    `<div class="cmd-card"><div class="cmd-name">${c.name}</div><div class="cmd-desc">${esc(c.description)}</div><div class="cmd-cat">${esc(c.category)}</div></div>`
-  ).join('');
-}
-
-async function loadLogs() {
-  const r = await authFetch('/api/logs');
-  if (!r.ok) return;
-  const logs = await r.json();
-  document.getElementById('statLogs').textContent = logs.length;
-  const c = document.getElementById('logsContainer');
-  if (!logs.length) { c.innerHTML = '<div class="empty"><div class="empty-icon">📋</div>No logs yet</div>'; return; }
-  c.innerHTML = logs.map(l => `
-    <div class="log-item">
-      <div class="log-title">${esc(l.title)}</div>
-      <div class="log-desc">${esc(l.description?.substring(0,120) || '')}</div>
-      <div class="log-time">${new Date(l.at).toLocaleString()}</div>
-    </div>`).join('');
-}
-
-async function loadAppeals(status) {
-  const url = '/api/appeals' + (status && status !== 'all' ? '?status=' + status : '');
-  const r = await authFetch(url);
-  if (!r.ok) return;
-  const appeals = await r.json();
-  document.getElementById('statAppeals').textContent = appeals.length;
-  document.getElementById('statPending').textContent = appeals.filter(a => a.status === 'pending').length;
+// ─── Appeals ──────────────────────────────────────────────────────────────────
+async function loadAppeals(filter = 'all') {
   const tbody = document.getElementById('appealsBody');
-  if (!appeals.length) { tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:24px">No appeals found</td></tr>'; return; }
-  tbody.innerHTML = appeals.map(a => `
-    <tr>
-      <td>${esc(a.userTag || a.userId)}</td>
-      <td><span class="pill ${a.type}">${a.type === 'server' ? '🔨 Server' : '🎮 Game'}</span></td>
-      <td><span class="status ${a.status}">${a.status}</span></td>
-      <td>${a.submittedAt ? new Date(a.submittedAt).toLocaleDateString() : '—'}</td>
-      <td>${a.reviewedBy ? esc(a.reviewedBy) : '—'}</td>
-    </tr>`).join('');
+  tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:24px">${t('loading')}</td></tr>`;
+  try {
+    const r = await authFetch('/api/appeals' + (filter !== 'all' ? '?status=' + filter : ''));
+    if (!r.ok) { tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--red);padding:24px">Failed to load.</td></tr>`; return; }
+    const { appeals } = await r.json();
+    if (!appeals || !appeals.length) {
+      tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:24px">${t('no_appeals')}</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = appeals.map(a => `
+      <tr>
+        <td>${esc(a.username || a.discordId || '—')}</td>
+        <td><span class="pill ${a.type === 'server' ? 'server' : 'game'}">${a.type === 'server' ? 'Server' : 'Game'}</span></td>
+        <td><span class="status ${a.status}">${esc(a.status)}</span></td>
+        <td style="font-size:12px;color:var(--muted)">${a.submittedAt ? new Date(a.submittedAt).toLocaleDateString() : '—'}</td>
+        <td style="font-size:12px;color:var(--muted)">${esc(a.reviewedBy || '—')}</td>
+      </tr>`).join('');
+  } catch {}
 }
 
-async function loadSettings() {
-  const r = await authFetch('/api/settings');
-  const s = await r.json();
-  currentColor = s.color || 'default';
-  document.querySelectorAll('.swatch').forEach(sw => {
-    sw.classList.toggle('active', sw.classList.contains(currentColor));
-  });
-  const langSel = document.getElementById('languageSelect');
-  if (langSel && s.language) langSel.value = s.language;
+// ─── Commands ─────────────────────────────────────────────────────────────────
+async function loadCommands() {
+  try {
+    const r = await authFetch('/api/commands');
+    if (!r.ok) return;
+    const { commands } = await r.json();
+    const grid = document.getElementById('commandsGrid');
+    if (!commands || !commands.length) { grid.innerHTML = `<div class="empty"><div class="empty-icon">⚡</div>No commands loaded.</div>`; return; }
+    grid.innerHTML = commands.map(c => `
+      <div class="cmd-card">
+        <div class="cmd-name">/${esc(c.name)}</div>
+        <div class="cmd-desc">${esc(c.description || '')}</div>
+        ${c.category ? `<div class="cmd-cat">${esc(c.category)}</div>` : ''}
+      </div>`).join('');
+  } catch {}
 }
 
-function setSwatch(color, el) {
-  document.querySelectorAll('.swatch').forEach(sw => sw.classList.remove('active'));
-  el.classList.add('active');
+// ─── Bot Status ───────────────────────────────────────────────────────────────
+async function checkBotStatus() {
+  try {
+    const r = await authFetch('/api/status');
+    const { botOnline, appealCount, pendingCount, logCount } = r.ok ? await r.json() : {};
+    const dot = document.getElementById('botDot');
+    const statusText = document.getElementById('botStatusText');
+    const statDot = document.getElementById('statDot');
+    const statBotText = document.getElementById('statBotText');
+    const online = !!botOnline;
+    [dot, statDot].forEach(d => { if (d) { d.classList.toggle('online', online); d.classList.toggle('offline', !online); } });
+    if (statusText) statusText.textContent = online ? t('status_online') : t('status_offline');
+    if (statBotText) statBotText.textContent = online ? t('status_online') : t('status_offline');
+    if (document.getElementById('statAppeals')) document.getElementById('statAppeals').textContent = appealCount ?? '—';
+    if (document.getElementById('statPending')) document.getElementById('statPending').textContent = pendingCount ?? '—';
+    if (document.getElementById('statLogs')) document.getElementById('statLogs').textContent = logCount ?? '—';
+  } catch {}
+}
+
+// ─── Settings ─────────────────────────────────────────────────────────────────
+function loadSettings() {
+  const color = me.settings?.color || 'default';
+  const lang = me.settings?.language || localStorage.getItem('seb_lang') || 'en';
   applyColor(color);
-  saveSettings(color, document.getElementById('languageSelect')?.value || 'en');
-}
-
-async function saveLanguage() {
-  const lang = document.getElementById('languageSelect').value;
-  await saveSettings(currentColor, lang);
+  document.querySelectorAll('.swatch').forEach(s => {
+    s.classList.toggle('active', s.classList.contains(color));
+  });
+  const sel = document.getElementById('languageSelect');
+  if (sel) sel.value = lang;
 }
 
 function applyColor(color) {
-  document.documentElement.dataset.theme = color === 'default' ? '' : color;
   currentColor = color;
+  document.documentElement.setAttribute('data-theme', color === 'default' ? '' : color);
 }
 
-async function saveSettings(color, language) {
-  const r = await authFetch('/api/settings', {
-    method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ color, language })
-  });
-  if (r.ok) {
-    const el = document.getElementById('settingsAlert');
-    el.className = 'alert alert-success'; el.textContent = 'Settings saved.';
-    setTimeout(() => { el.className = 'alert alert-hidden'; }, 2000);
-  }
+function setSwatch(color, el) {
+  applyColor(color);
+  document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+  el.classList.add('active');
+  saveSettings({ color });
+}
+
+function saveLanguage() {
+  const lang = document.getElementById('languageSelect').value;
+  localStorage.setItem('seb_lang', lang);
+  applyLanguage(lang);
+  saveSettings({ language: lang });
+}
+
+async function saveSettings(patch) {
+  try {
+    await authFetch('/api/settings', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(patch)
+    });
+  } catch {}
 }
 
 async function requestPasswordChange() {
-  const newPw = document.getElementById('newPassword').value;
-  const confirmPw = document.getElementById('confirmPassword').value;
-  const el = document.getElementById('pwAlert');
-
-  if (!newPw || newPw.length < 6) { el.className = 'alert alert-error'; el.textContent = 'Password must be at least 6 characters.'; return; }
-  if (newPw !== confirmPw) { el.className = 'alert alert-error'; el.textContent = 'Passwords do not match.'; return; }
-
-  const r = await authFetch('/api/password/request-change', {
-    method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ newPassword: newPw })
-  });
-  const d = await r.json();
-  if (r.ok) {
-    el.className = 'alert alert-success';
-    el.textContent = '✅ ' + (d.message || 'Check your Discord DMs to confirm.');
-    document.getElementById('newPassword').value = '';
-    document.getElementById('confirmPassword').value = '';
-  } else {
-    el.className = 'alert alert-error';
-    el.textContent = d.error || 'Failed to request change.';
-  }
+  const np = document.getElementById('newPassword').value;
+  const cp = document.getElementById('confirmPassword').value;
+  const al = document.getElementById('pwAlert');
+  if (!np || np.length < 6) { showAlert(al, 'error', t('settings_pw_short')); return; }
+  if (np !== cp) { showAlert(al, 'error', t('settings_pw_match')); return; }
+  try {
+    const r = await authFetch('/api/password/request', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ newPassword: np })
+    });
+    const d = await r.json();
+    if (r.ok) {
+      showAlert(al, 'success', t('settings_pw_sent'));
+      document.getElementById('newPassword').value = '';
+      document.getElementById('confirmPassword').value = '';
+    } else { showAlert(al, 'error', d.error || 'Failed.'); }
+  } catch { showAlert(al, 'error', 'Request failed.'); }
 }
 
+// ─── Shift ────────────────────────────────────────────────────────────────────
+async function doShift() {
+  const id = document.getElementById('shiftDiscordId').value.trim();
+  const al = document.getElementById('shiftAlert');
+  if (!id) { showAlert(al, 'error', 'Enter a Discord User ID.'); return; }
+  try {
+    const r = await authFetch('/api/shift', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ targetDiscordId: id })
+    });
+    const d = await r.json();
+    if (r.ok) showAlert(al, 'success', d.message || 'Shift initiated.');
+    else showAlert(al, 'error', d.error || 'Failed.');
+  } catch { showAlert(al, 'error', 'Request failed.'); }
+}
+
+// ─── Accounts ─────────────────────────────────────────────────────────────────
 async function loadAccounts() {
-  const r = await authFetch('/api/accounts');
-  if (!r.ok) return;
-  const accounts = await r.json();
-  const container = document.getElementById('accountsList');
-  if (!accounts.length) { container.innerHTML = '<div class="empty"><div class="empty-icon">👥</div>No accounts found</div>'; return; }
-  container.innerHTML = accounts.map(a => `
-    <div class="account-row" id="acc-${esc(a.username)}">
-      <div class="account-info">
-        <div class="account-name">${esc(a.username)}</div>
-        <div class="account-meta">Discord: <code style="font-size:11px">${esc(a.discordId)}</code></div>
-        <div class="account-meta">Password: <span class="account-pass">${a.plainPassword ? esc(a.plainPassword) : '(hidden)'}</span></div>
-        ${a.createdAt ? `<div class="account-meta">Created: ${new Date(a.createdAt).toLocaleDateString()}</div>` : ''}
-      </div>
-      <button class="btn btn-danger btn-sm" onclick="deleteAccount('${esc(a.username)}')">🗑️ Delete</button>
-    </div>`).join('');
+  try {
+    const r = await authFetch('/api/accounts');
+    if (!r.ok) return;
+    const { accounts } = await r.json();
+    const list = document.getElementById('accountsList');
+    if (!accounts || !accounts.length) {
+      list.innerHTML = `<div class="empty"><div class="empty-icon">👥</div>${t('accounts_loading')}</div>`;
+      return;
+    }
+    list.innerHTML = accounts.map(a => `
+      <div class="account-row">
+        <div class="account-info">
+          <div class="account-name">${esc(a.username)}</div>
+          <div class="account-meta">Discord: <code>${esc(a.discordId || '—')}</code> · ${a.createdAt ? new Date(a.createdAt).toLocaleDateString() : ''}</div>
+          ${a.plainPassword ? `<div class="account-meta">${t('settings_new_password') || 'Password'}: <span class="account-pass">${esc(a.plainPassword)}</span></div>` : ''}
+        </div>
+        ${a.username !== me.username ? `<button class="btn btn-danger btn-sm" onclick="deleteAccount('${esc(a.username)}')">${t('accounts_delete')}</button>` : ''}
+      </div>`).join('');
+  } catch {}
 }
 
 async function deleteAccount(username) {
-  if (!confirm(`Delete account "${username}"? This cannot be undone.`)) return;
-  const r = await authFetch('/api/accounts/' + encodeURIComponent(username), { method: 'DELETE' });
-  const d = await r.json();
-  const el = document.getElementById('accountsAlert');
-  if (r.ok) {
-    el.className = 'alert alert-success'; el.textContent = `Account "${username}" deleted.`;
-    const row = document.getElementById('acc-' + username);
-    if (row) row.remove();
-    setTimeout(() => { el.className = 'alert alert-hidden'; }, 2000);
-  } else {
-    el.className = 'alert alert-error'; el.textContent = d.error || 'Delete failed.';
-  }
+  if (!confirm(`Delete account "${username}"?`)) return;
+  const al = document.getElementById('accountsAlert');
+  try {
+    const r = await authFetch('/api/accounts/' + encodeURIComponent(username), { method: 'DELETE' });
+    const d = await r.json();
+    if (r.ok) { showAlert(al, 'success', 'Account deleted.'); loadAccounts(); }
+    else showAlert(al, 'error', d.error || 'Failed.');
+  } catch { showAlert(al, 'error', 'Request failed.'); }
 }
 
-async function doShift() {
-  const newId = document.getElementById('shiftDiscordId').value.trim();
-  if (!newId) return;
-  if (!confirm(`Shift your panel account to Discord user ID: ${newId}?\n\nThey will receive a DM. Server owners will be notified.`)) return;
-  const r = await authFetch('/api/shift', {
-    method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ newDiscordId: newId })
-  });
-  const d = await r.json();
-  const el = document.getElementById('shiftAlert');
-  if (r.ok) {
-    if (d.pendingConfirmation) {
-      el.className = 'alert alert-info';
-      el.textContent = `✅ Invitation sent to ${d.targetTag || newId}. They must confirm via DM to get their account.`;
-    } else {
-      el.className = 'alert alert-success';
-      el.textContent = `Account shifted to ${d.targetTag || newId}. Owners have been notified.`;
-    }
-  } else {
-    el.className = 'alert alert-error'; el.textContent = d.error || 'Shift failed.';
-  }
-}
-
-async function logout() {
+// ─── Auth ─────────────────────────────────────────────────────────────────────
+function logout() {
   sessionStorage.removeItem('auth_token');
-  await fetch('/api/auth/logout', { method: 'POST' }).catch(() => {});
-  window.location.href = '/login';
+  authFetch('/api/auth/logout', { method: 'POST' }).finally(() => {
+    window.location.href = '/login';
+  });
 }
 
-function esc(s) {
-  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+// ─── Utils ────────────────────────────────────────────────────────────────────
+function esc(str) {
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function showAlert(el, type, msg) {
+  el.className = 'alert alert-' + type;
+  el.textContent = msg;
+  el.style.display = 'block';
+  setTimeout(() => { el.style.display = 'none'; }, 6000);
 }
 
 init();
-setModAction('timeout');
 </script>
 </body>
 </html>

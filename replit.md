@@ -35,6 +35,14 @@ A full-featured Discord security and moderation bot.
 
 ### Features
 
+### Recent Updates (2026-04-03)
+- **Full i18n / language system**: 20 languages, 100+ keys, applied to ALL panel UI text (nav, buttons, headings, labels, forms, status messages). Language selector now actually changes every word. Arabic supported with RTL layout. Language persisted in localStorage + server settings.
+- **Mandatory how-bot-works flow**: First-time users are locked onto the How Bot Works page (nav hidden) until they read and tick the checkbox. "Proceed to Panel" button appears after checkbox. Ack stored per-user in localStorage.
+- **Expanded ban/kick documentation**: Detailed explanation of *why* bot commands are used instead of Discord's native right-click ban/kick (DM sent, appeal created, logging done automatically).
+- **Improved AI detection**: Model-specific patterns for ChatGPT, Claude, and Gemini. 18+ detection checks including numbered list detection, absence of personal specifics, emotional language check, apology sandwich pattern, zero-typo signal, hedging language, paragraph structure analysis. Threshold 42.
+- **Mobile responsiveness**: Improved breakpoints at 768px and 480px, sidebar collapses to icon-only, topbar adapts for small screens.
+- **Render/Railway deployment**: Proper security headers, sticky topbar, `process.on('SIGTERM'/'SIGINT')` graceful shutdown already in place.
+
 **Moderation Commands**
 - `/ban <player> [reason]` — ban (checks ban perm), sends DM with appeal link
 - `/kick <player> [reason]` — kick (checks kick perm), sends DM
