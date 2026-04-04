@@ -1418,7 +1418,7 @@ async function requestPasswordChange() {
   if (!np || np.length < 6) { showAlert(al, 'error', t('settings_pw_short')); return; }
   if (np !== cp) { showAlert(al, 'error', t('settings_pw_match')); return; }
   try {
-    const r = await authFetch('/api/password/request', {
+    const r = await authFetch('/api/password/request-change', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ newPassword: np })
     });
@@ -1439,7 +1439,7 @@ async function doShift() {
   try {
     const r = await authFetch('/api/shift', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ targetDiscordId: id })
+      body: JSON.stringify({ newDiscordId: id })
     });
     const d = await r.json();
     if (r.ok) showAlert(al, 'success', d.message || 'Shift initiated.');

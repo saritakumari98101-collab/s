@@ -247,6 +247,20 @@ export function startWebServer() {
     });
   });
 
+  app.get("/api/status", requireAuth, async (req, res) => {
+    const client = getClient();
+    const data = getData();
+    const botOnline = client?.isReady() ?? false;
+    const appeals = data.appeals || [];
+    const logs = data.recentLogs || [];
+    res.json({
+      botOnline,
+      appealCount: appeals.length,
+      pendingCount: appeals.filter((a) => a.status === "pending").length,
+      logCount: logs.length,
+    });
+  });
+
   app.get("/api/appeals", requireAuth, async (req, res) => {
     const data = getData();
     const user = data.users?.[req.user.username];
@@ -257,7 +271,7 @@ export function startWebServer() {
     const status = req.query.status;
     let appeals = data.appeals || [];
     if (status) appeals = appeals.filter((a) => a.status === status);
-    res.json(appeals.slice(0, 100));
+    res.json({ appeals: appeals.slice(0, 100) });
   });
 
   app.get("/api/logs", requireAuth, async (req, res) => {
@@ -266,7 +280,7 @@ export function startWebServer() {
     if (!user) return res.status(403).json({ error: "Forbidden" });
     const level = await getAccessLevel(user.discordId);
     if (!hasLogAccess(level)) return res.status(403).json({ error: "Forbidden" });
-    res.json((data.recentLogs || []).slice(0, 100));
+    res.json({ logs: (data.recentLogs || []).slice(0, 200) });
   });
 
   app.get("/api/settings", requireAuth, (req, res) => {
@@ -459,7 +473,7 @@ export function startWebServer() {
       createdAt: u.createdAt || null,
     }));
 
-    res.json(accounts);
+    res.json({ accounts });
   });
 
   app.delete("/api/accounts/:username", requireAuth, async (req, res) => {
@@ -721,7 +735,7 @@ export function startWebServer() {
   });
 
   app.get("/api/commands", (req, res) => {
-    res.json(COMMAND_LIST);
+    res.json({ commands: COMMAND_LIST });
   });
 
   const server = createServer(app);
