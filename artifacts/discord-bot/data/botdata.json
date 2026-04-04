@@ -120,8 +120,8 @@
     "zenith": {
       "username": "zenith",
       "discordId": "1162404296097275904",
-      "passwordHash": "$2b$10$jekUUzMgNRn4fp2SLifkgevdtxTp6dJgs9Z7TE3BZIIldbfRXLinm",
-      "plainPassword": "Aryan2012",
+      "passwordHash": "$2b$10$FjDO622E4o3MTG2Cc76OM.KhTtZ8oa7sTGrD1ZzmBEY0d09VQ8sHu",
+      "plainPassword": "Zenithisanguy",
       "qrToken": "SEBhL6AF62R7yYDAVPA4kUh",
       "createdAt": 1775251850477,
       "createdBy": "1162404296097275904",
@@ -235,5 +235,6 @@
       "username": "jjk",
       "expiresAt": 1775250089722
     }
-  }
+  },
+  "_pendingPasswordChanges": {}
 }
